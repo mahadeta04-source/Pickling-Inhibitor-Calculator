@@ -7,11 +7,13 @@
  "asam": "HCl",
  "milik": "pelanggan",
  "mode": "buang",
- "asamBulan": 20,
+ "asamBulan": 15,
  "baja": 500,
  "dosis": 0.25,
  "konsentrasi": 15,
  "volumeBak": 15,
  "besiBuang": 150,
- "biayaGanti": 40000000
+ "biayaGanti": 40000000,
+ "bakPerBulan": 1.5,
+ "hargaAsam": 3000
 }
