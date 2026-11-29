@@ -281,7 +281,7 @@ footer{max-width:1100px;margin:0 auto;padding:8px 16px 24px;font-size:13px;color
 <script>
 document.documentElement.classList.add("js");
 {
-const CONFIG={version:"v1.9.2",dataDate:"28 Nov 2026",email:"firza.mahadeta@zekindo.co.id",wa:"",
+const CONFIG={version:"v1.9.3",dataDate:"28 Nov 2026",email:"firza.mahadeta@zekindo.co.id",wa:"",
  phone:"+62 21 2977 9313",offersPath:"offers/",
  ppn:0.11,          /* PPN efektif 11% (tarif 12% x DPP 11/12) */
  builder:true,      /* false untuk versi website publik: halaman #buat dimatikan */
@@ -533,10 +533,10 @@ function doseBars(){if(!R.hasPrice)return"";const ds=[S.dose/2,S.dose,S.dose*2];
 const dID=s=>new Date(s).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
 function openReport(){if(!R.ok)return;const A=ACID[S.acid],[p1,p2]=primary(R),today=dID(new Date());
  let concl;
- if(R.hasPrice){concl=`Biaya POWERCOR 6020 ${rp(R.perTon)} per ton baja, atau ${jt(R.costM)} per bulan belum PPN (${jt(R.costMV)} dengan PPN).`;
-  if(R.net!=null)concl+=R.net>=0?` Dari hasil trial, penghematan bersih ${jt(R.netM)} per bulan.`:` Dari hasil trial, belum break even: minus ${jt(-R.netM)} per bulan.`;
-  else if(R.be!=null)concl+=` Break even tercapai bila iron loss turun ${R.be<0.1?"kurang dari 0,1":fmt(R.be,1)} kg per ton baja; tiap 1 kg/t di atasnya menambah penghematan ${jt(R.perKgM)} per bulan.`}
- else concl=`Pemakaian POWERCOR 6020 ${fmt(R.kgT,2)} kg per ton baja, atau ${fmt(R.kgM,0)} kg per bulan.`;
+ if(R.hasPrice){concl=`Estimasi biaya penggunaan POWERCOR 6020 adalah ${rp(R.perTon)} per ton baja, atau ${jt(R.costM)} per bulan sebelum PPN (${jt(R.costMV)} termasuk PPN).`;
+  if(R.net!=null)concl+=R.net>=0?` Berdasarkan hasil trial, penghematan bersih yang diperoleh sebesar ${jt(R.netM)} per bulan.`:` Berdasarkan hasil trial, biaya inhibitor belum tertutup oleh penghematan, dengan selisih sebesar ${jt(-R.netM)} per bulan.`;
+  else if(R.be!=null)concl+=` Break even tercapai apabila iron loss berkurang sebesar ${R.be<0.1?"kurang dari 0,1":fmt(R.be,1)} kg per ton baja. Setiap penurunan tambahan sebesar 1 kg per ton baja memberikan penghematan sebesar ${jt(R.perKgM)} per bulan.`}
+ else concl=`Estimasi pemakaian POWERCOR 6020 adalah ${fmt(R.kgT,2)} kg per ton baja, atau ${fmt(R.kgM,0)} kg per bulan.`;
  const O=S.offer||{};
  const rows=[["Asam",`${A.label}, konsentrasi bak ${fmt(S.conc,0)}%`],[`Pemakaian ${A.label}`,fmt(R.acidT,1)+" t/bulan"],["Baja per bulan",`${fmt(S.steel)} t (${S.own?"produk sendiri":"jasa, baja customer"})`],["Cara bak dipakai",S.mode==="buang"?"Penggantian asam saat Fe tinggi":"Penambahan asam rutin (top up)"],["Dosis",`${fmtS(S.dose)}% di bak ≈ ${fmt(R.doseAcid,2)}% dari ${A.label}`],["Pemakaian POWERCOR",fmt(R.kgM,0)+" kg/bulan"]];
  if(R.hasPrice)rows.push(["Harga",rp(R.price)+"/kg belum PPN"+(O.ref?" ("+O.ref+")":"")]);
@@ -552,7 +552,7 @@ function openReport(){if(!R.ok)return;const A=ACID[S.acid],[p1,p2]=primary(R),to
  const ex=["HCl","H2SO4"].includes(S.sc)?`<div class="ex">Angka di laporan ini adalah contoh, bukan data perusahaan Anda.</div>`:"";
  const wx=R.W.any?`<div class="ex">Beberapa angka di luar rentang yang biasa: ${esc(R.W.list.join(", "))}. Hasil perlu dicek bersama tim kami.</div>`:"";
  $("rep").innerHTML=`<div class="rh"><div><div style="font-weight:900;letter-spacing:.06em;font-size:18px">ZEKINDO</div><div style="font-size:10px;letter-spacing:.2em">CHEMICALS</div></div><div style="text-align:right;font-size:12px">Estimasi biaya dan penghematan POWERCOR 6020<br>${S.offer?"Disiapkan untuk "+esc(S.offer.untuk)+" · ":""}${today}</div></div>
- <div class="rb">${ex}${wx}<div class="concl">${esc(concl)}</div><div style="color:#475467;margin-top:4px">Dihitung dari data di bawah. Estimasi, bukan jaminan kinerja. Dosis dan kinerja ditetapkan lewat trial di bak Anda.</div>
+ <div class="rb">${ex}${wx}<div class="concl">${esc(concl)}</div><div style="color:#475467;margin-top:4px">Perhitungan didasarkan pada data di bawah ini dan merupakan estimasi, bukan jaminan kinerja. Dosis dan kinerja ditetapkan melalui trial di bak Anda.</div>
  <div class="kp n"><div>${esc(p1.l)}<b>${esc(p1.f(p1.v))}</b></div><div>${esc(p2.l)}<b style="color:#11557B">${p2.v!=null?esc(p2.f(p2.v)):"-"}</b></div><div>Pemakaian per bulan<b style="color:#101828">${fmt(R.kgM,0)} kg</b></div></div>
  <div class="g2"><div><h3>Data yang dipakai</h3><table class="n">${rows.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td></tr>`).join("")}</table></div><div>${R.be!=null&&R.be>=0.1?"<h3>Break even</h3>"+lineChart()+bm:(R.hasPrice?"<h3>Biaya per ton baja di tiap dosis</h3>"+doseBars():"")}</div></div>
  <div class="g2"><div>${R.be!=null&&R.be>=0.1&&R.hasPrice?"<h3>Biaya per ton baja di tiap dosis</h3>"+doseBars():""}</div><div>${trial?"<h3>Trial 1 bak</h3>"+trial:""}${hasRec?"<h3>Dosis rekomendasi</h3>"+recHTML(true):""}</div></div>
