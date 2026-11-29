@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kalkulator POWERCOR 6020 | Zekindo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--ff:Lato,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ --bg:light-dark(#F4F8FB,#0E1620);--card:light-dark(#FFFFFF,#16212C);--ink:light-dark(#101828,#E8EEF3);--ink2:light-dark(#475467,#A7B4C0);
+ --line:light-dark(#DDE5EC,#2A3846);--bd:light-dark(#6F8294,#6A7D90);--soft:light-dark(#E3EEF6,#1D3245);--softink:light-dark(#11557B,#9CCBEA);
+ --blue:#2676A5;--navy:#11557B;--info:light-dark(#EAF3FA,#18324A);--infoink:light-dark(#11557B,#BFE0F5);
+ --warn:light-dark(#FFF4D6,#3A2E10);--warnink:light-dark(#6B4A00,#F5D58A);--err:light-dark(#B42318,#FDA29B);--fld:light-dark(#FFFFFF,#0F1922)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--ff);overflow-x:clip}
+button,input,select,textarea{font-family:var(--ff)}
+.n{font-variant-numeric:tabular-nums lining-nums}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #11557B;outline-offset:2px;box-shadow:0 0 0 2px #fff;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.js .up{opacity:0;transform:translateY(24px)}.js .up.in{animation:up .55s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.js .up{opacity:1;transform:none}.js .up.in{animation:none}}
+.hd{background:var(--blue);color:#fff;padding:14px max(4vw,16px) 56px}
+.hin{max-width:1100px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-weight:900;letter-spacing:.06em;font-size:18px;line-height:1}.logo small{display:block;font-size:11px;letter-spacing:.2em;font-weight:700;margin-top:2px}
+.tabs{display:flex;background:rgba(0,0,0,.18);border-radius:999px;padding:3px}
+.tabs a{min-height:44px;min-width:84px;display:flex;align-items:center;justify-content:center;border-radius:999px;color:#fff;font-weight:700;font-size:15px;text-decoration:none;padding:0 14px}
+.tabs a[aria-current=page]{background:#fff;color:var(--navy)}
+h1{font-size:clamp(24px,4vw,36px);font-weight:900;line-height:1.15;margin:16px 0 0;text-wrap:balance;max-width:26ch}
+.hd p{margin:6px 0 0;font-size:15px;max-width:60ch}
+.offer{margin-top:12px;background:rgba(0,0,0,.18);border-radius:14px;padding:10px 12px;font-size:14px;max-width:640px}
+.offer.bad{background:#FFF4D6;color:#6B4A00}
+.wrap{max-width:1100px;margin:-36px auto 0;padding:0 12px 130px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,1fr) 400px;padding-bottom:48px;align-items:start}.side{position:sticky;top:16px}.mbar,.sheetbg{display:none!important}.side .big{font-size:25px}}
+@media(max-width:899px){.side{display:none}}
+.single{grid-template-columns:minmax(0,1fr)!important;max-width:820px}
+.card{background:var(--card);border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.05);margin-bottom:12px}
+.card h2{font-size:17px;font-weight:900;margin:0 0 4px}
+.card .sub{font-size:14px;color:var(--ink2);margin:0 0 10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--bd);background:var(--card);color:var(--ink);font-weight:700;font-size:15px;cursor:pointer}
+.chip.sm2{min-height:40px;padding:0 14px;font-size:14px}
+.chip[aria-checked=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.glab{font-size:15px;font-weight:700;margin:0}.ghelp{font-size:13px;color:var(--ink2);margin:0}
+.fld{padding:10px 0;border-top:1px solid var(--line)}
+.fr{display:flex;justify-content:space-between;align-items:center;gap:8px 10px;flex-wrap:wrap}
+.fl label{font-size:15px;font-weight:700;display:inline}.fl .h{display:block}.fl .h{font-size:13px;color:var(--ink2);display:block}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:1px;background:var(--soft);color:var(--softink)}
+.tag.o{background:none;color:var(--ink2);padding:0;margin-left:4px;font-weight:400}
+.ok{color:#12805C;font-weight:900;margin-left:4px}
+.st{display:flex;align-items:center;gap:6px;flex:none}
+.st button{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--softink);font-weight:900;font-size:20px;cursor:pointer;padding:0}
+.box{display:flex;align-items:center;background:var(--fld);border:1.5px solid var(--bd);border-radius:12px;height:44px;padding:0 8px;width:132px;transition:box-shadow .3s}
+.box.w{width:190px}
+.box:focus-within{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.box:has(input[aria-invalid=true]){border-color:var(--err)}
+.box.flash{box-shadow:0 0 0 4px #7CC4F0}
+.box input{width:100%;border:0;outline:0;background:none;color:var(--ink);font-weight:700;font-size:16px;text-align:right;scroll-margin-bottom:140px}
+.box input:focus-visible{box-shadow:none;outline:0}
+.box input::placeholder{color:var(--ink2);font-weight:400}
+.box .u{font-size:13px;color:var(--ink2);padding-left:4px;white-space:nowrap}
+@media(max-width:560px){.fr .st{width:100%}.fr .st .box{flex:1;width:auto}}
+.e{color:var(--err);font-size:13px;margin-top:4px}.e::before{content:"⚠ "}
+.wn{background:var(--warn);color:var(--warnink);border-radius:10px;padding:8px 10px;font-size:13px;margin-top:6px}
+details.acc>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:4px 0;border-top:1px solid var(--line);margin-top:8px}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after{content:"›";font-size:24px;font-weight:900;color:var(--softink);transition:transform .2s;flex:none}
+details.acc[open]>summary::after{transform:rotate(90deg)}
+details.acc>summary b{font-weight:900}details.acc>summary>span{display:flex;flex-direction:column}
+details.acc>summary small{font-size:13px;color:var(--ink2);font-weight:400}
+details.acc>summary #doseSum{margin-left:auto;font-size:14px;color:var(--softink)}
+details.card.acc>summary{border-top:0;margin-top:0;padding:0}
+details.card.acc>summary b{font-size:17px}
+.ib{border:0;background:none;color:var(--softink);font-size:16px;width:32px;height:32px;margin:-6px 0 -6px 2px;cursor:pointer;vertical-align:middle;border-radius:50%}
+.fl .h{margin-top:2px}
+details.rin>summary{cursor:pointer;font-size:14px;font-weight:700;min-height:44px;display:flex;align-items:center}
+.grp{background:var(--info);border-radius:14px;padding:4px 12px 2px;margin-top:10px}
+.grp>.fld:first-of-type{border-top:0}
+.gh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;align-items:baseline;padding:8px 0 4px;color:var(--infoink)}
+.gh b{font-size:14px;flex:1 1 180px}.gh span{font-size:13px;white-space:nowrap;font-weight:700;margin-left:auto}
+.grp2{margin-top:12px}
+.sub2{font-size:13px;font-weight:900;color:var(--infoink);margin:10px 0 0;text-transform:uppercase;letter-spacing:.04em}
+.info{background:var(--info);color:var(--infoink);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+.warn{background:var(--warn);color:var(--warnink)}
+.lock{font-size:16px;font-weight:900}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:6px;margin-top:10px;border-top:1px solid var(--line)}
+.tg{flex:none;width:60px;height:44px;border:0;background:none;position:relative;cursor:pointer;padding:0}
+.tg::before{content:"";position:absolute;left:4px;right:4px;top:6px;bottom:6px;border-radius:999px;background:var(--bd)}
+.tg[aria-checked=true]::before{background:var(--blue)}
+.tg::after{content:"";position:absolute;top:10px;left:8px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.tg[aria-checked=true]::after{transform:translateX(20px)}
+@media (prefers-reduced-motion:reduce){.tg::after,.box{transition:none}}
+.res{background:var(--navy);color:#fff;border-radius:20px;padding:18px}
+.res :focus-visible{outline-color:#fff;box-shadow:0 0 0 2px #11557B}
+.res .k{font-size:14px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.big{font-size:clamp(24px,3.2vw,30px);font-weight:900;line-height:1.1;white-space:nowrap;margin-top:2px}
+.big.t2{font-size:18px;white-space:normal}
+.sm{font-size:13px;margin-top:4px;opacity:.92}
+.bm{margin-top:14px;background:rgba(255,255,255,.1);border-radius:14px;padding:12px}
+.bm .t{font-weight:900;font-size:15px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.badge{background:#FFD666;color:#4A3300;border-radius:999px;font-size:12px;padding:2px 10px;font-weight:900;white-space:nowrap}
+.bm .mid{font-size:20px;font-weight:900;margin-top:4px}
+.bm ul{margin:6px 0 0;padding-left:18px;font-size:14px}.bm li{margin:3px 0}
+.bm svg{display:block;margin-top:8px}
+.bm .warnb{background:#FFF4D6;color:#6B4A00;border-radius:10px;padding:8px 10px;font-size:13px;margin-top:8px}
+.go{display:inline-flex;align-items:center;min-height:44px;margin:6px 6px 0 0;padding:0 14px;border-radius:999px;border:0;background:#fff;color:var(--navy);font-weight:900;font-size:14px;cursor:pointer}
+.qual{font-size:13px;margin-top:8px;opacity:.92}
+.rows{margin-top:14px;background:rgba(255,255,255,.08);border-radius:14px;padding:2px 12px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:14px}
+.row:last-child{border-bottom:0}.row b{white-space:nowrap;text-align:right}
+.note{margin-top:10px;font-size:13px;background:rgba(255,255,255,.1);border-radius:12px;padding:10px 12px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border-radius:999px;font-weight:900;font-size:16px;text-decoration:none;cursor:pointer;border:0;margin-top:10px}
+.b1{background:#fff;color:var(--navy)}.b2{background:none;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two .btn{font-size:15px}
+.mail{font-size:13px;margin-top:8px}
+.foot{font-size:13px;color:var(--ink2)}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px}.kv span,.kv b{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.kv b{text-align:right}
+ul.dot{margin:4px 0;padding-left:20px}ul.dot li{margin:4px 0}
+details.how summary{cursor:pointer;font-weight:900;font-size:16px;min-height:44px;display:flex;align-items:center}
+details.how ol{padding-left:20px;margin:4px 0;font-size:14px;color:var(--ink2)}
+.pbtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--blue);color:#fff;font-weight:900;font-size:16px;text-decoration:none;border:0;cursor:pointer}
+.pbtn.o{background:var(--card);color:var(--blue);border:1.5px solid var(--blue)}
+.lnk{background:none;border:0;color:var(--softink);font-weight:700;font-size:15px;text-decoration:underline;min-height:44px;cursor:pointer;padding:0;margin-right:16px}
+textarea,.gin{width:100%;font-size:16px;color:var(--ink);background:var(--fld);border:1.5px solid var(--bd);border-radius:12px;padding:10px}
+.gin{height:44px}
+.gl{font-size:14px;font-weight:700;margin:10px 0 4px;display:block}
+pre.out{white-space:pre-wrap;word-break:break-all;background:var(--soft);color:var(--softink);border-radius:12px;padding:10px;font-size:13px}
+footer{max-width:1100px;margin:0 auto;padding:8px 16px 24px;font-size:13px;color:var(--ink2)}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--navy);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(0,0,0,.18);border-radius:20px 20px 0 0}
+.mbar .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:center}
+.mbar .m{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mbar b{font-size:17px;font-weight:900;white-space:nowrap}
+.mbar button{min-height:44px;border-radius:999px;border:1.5px solid rgba(255,255,255,.7);background:none;color:#fff;font-weight:700;font-size:14px;padding:0 14px;cursor:pointer}
+.mbar button.mgo{border:0;background:#FFD666;color:#4A3300;font-weight:900;padding:0 10px;min-height:36px;font-size:14px;margin-top:2px}
+.mbar :focus-visible{outline-color:#fff;box-shadow:0 0 0 2px #11557B}
+.sheetbg{position:fixed;inset:0;z-index:30;background:rgba(16,24,40,.45);display:flex;align-items:flex-end}
+.sheet{width:100%;max-height:90vh;overflow:auto;border-radius:24px 24px 0 0;padding-top:8px}
+.shd{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-8px;background:var(--navy);padding:4px 0 8px;z-index:1}
+.shd b{font-size:16px}
+.xbtn{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);background:none;color:#fff;font-size:18px;font-weight:900;cursor:pointer}
+/* laporan */
+.repwrap{position:fixed;inset:0;z-index:40;background:rgba(16,24,40,.6);overflow:auto;padding:16px}
+.reptool{max-width:794px;margin:0 auto 10px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;align-items:center}
+.reptool .hint{flex:1 1 100%;text-align:right;color:#fff;font-size:13px}
+.reptool .rwarn{flex:1 1 100%;background:#FFF4D6;color:#6B4A00;border-radius:12px;padding:10px 12px;font-size:14px}
+.rep{max-width:794px;margin:0 auto;background:#fff;color:#101828;font-size:12.5px;line-height:1.45;width:794px}
+.rep .rh{background:#2676A5;color:#fff;padding:16px 28px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.rep .rb{padding:18px 28px 22px}
+.rep h3{font-size:14px;font-weight:900;color:#11557B;margin:14px 0 6px}
+.rep .concl{font-size:16px;font-weight:900;line-height:1.4}
+.rep .ex{background:#FFF4D6;color:#6B4A00;border-radius:6px;padding:6px 10px;margin-bottom:10px;font-weight:700}
+.rep .kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.rep .kp div{background:#F4F8FB;border-radius:8px;padding:8px 10px}.rep .kp b{display:block;font-size:19px;font-weight:900;color:#2676A5}
+.rep .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.rep table{width:100%;border-collapse:collapse}.rep td{padding:4px 0;border-bottom:1px solid #DDE5EC;vertical-align:top}.rep td:last-child{text-align:right;font-weight:700;padding-left:8px}
+.rep .fine{font-size:10.5px;color:#475467;border-top:1px solid #DDE5EC;margin-top:14px;padding-top:8px}
+.rep .rbar{display:flex;align-items:center;gap:8px;margin:3px 0}.rep .rbar span.t{flex:1;height:11px;background:#E3EEF6;border-radius:3px;overflow:hidden}.rep .rbar span.t i{display:block;height:100%;background:#2676A5}
+.rep .box2{background:#F4F8FB;border-radius:8px;padding:10px 12px}
+@media print{
+ @page{size:A4;margin:0}
+ body{background:#fff}
+ body>*:not(#repwrap){display:none!important}
+ .repwrap{position:static;background:#fff;padding:0;overflow:visible}
+ .reptool{display:none}
+ .rep{max-width:none;width:210mm;min-height:297mm;zoom:1!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="hd up">
+ <div class="hin">
+  <div class="top">
+   <div class="logo" aria-label="Zekindo Chemicals">ZEKINDO<small>CHEMICALS</small></div>
+   <nav class="tabs" aria-label="Halaman"><a href="#hitung" data-tab="hitung" aria-current="page">Hitung</a><a href="#produk" data-tab="produk">Produk</a></nav>
+  </div>
+  <h1 id="h1">Berapa pemakaian inhibitor per ton baja, dan apa manfaatnya?</h1>
+  <p id="lead">Isi data asam dan produksi. Hasil berubah langsung setiap angka diganti.</p>
+  <div class="offer" id="offer" hidden></div>
+ </div>
+</header>
+
+<main class="wrap" id="v-hitung">
+ <div class="col">
+  <section class="card up" id="scCard" aria-label="Mulai dari">
+   <div class="chips" role="radiogroup" aria-label="Skenario"><button type="button" class="chip" role="radio" data-sc="HCl" aria-checked="true">Galvanis HCl</button><button type="button" class="chip" role="radio" data-sc="H2SO4" aria-checked="false">Kawat H₂SO₄</button><button type="button" class="chip" role="radio" data-sc="blank" aria-checked="false">Custom</button></div>
+   <p class="sub" style="margin:8px 0 0" id="scnote">Angka contoh pabrik galvanis HCl, bukan data Anda.</p>
+  </section>
+  <section class="card up" id="ofCard" hidden>
+   <p class="sub" style="margin:0" id="ofnote"></p>
+   <button type="button" class="lnk" id="ofBlank">Custom (isi data sendiri)</button><button type="button" class="lnk" id="ofReset">Kembalikan ke data penawaran</button>
+  </section>
+  <section class="card up" aria-labelledby="t1">
+   <h2 id="t1">Data utama</h2>
+   <div class="chips" role="radiogroup" aria-label="Jenis asam"><button type="button" class="chip" role="radio" data-acid="HCl" aria-checked="true">HCl 32%</button><button type="button" class="chip" role="radio" data-acid="H2SO4" aria-checked="false">H₂SO₄ 98%</button></div>
+   <div id="g1" style="margin-top:6px"></div>
+   <div id="g3"></div>
+   <details class="acc" id="dDose"><summary><span>Dosis</span><b class="n" id="doseSum"></b></summary><div id="g2"></div><div class="info" id="doseInfo" hidden></div></details>
+  </section>
+  <details class="card up acc big" id="dBep"><summary><span><b>Hitung break even</b><small id="bepSum"></small></span></summary>
+   <div class="fld" style="border-top:0"><div class="fl"><p class="glab" id="lMode">1. Cara bak dipakai<button type="button" class="ib" data-info="h_mode" aria-expanded="false" aria-label="Penjelasan cara bak dipakai">ⓘ</button></p><span class="h" id="h_mode" hidden></span></div>
+    <div class="chips" style="margin-top:8px" role="radiogroup" aria-labelledby="lMode"><button type="button" class="chip" role="radio" data-mode="buang" aria-checked="true">Penggantian asam</button><button type="button" class="chip" role="radio" data-mode="tambah" aria-checked="false">Top up rutin</button></div></div>
+   <div class="fld"><div class="fl"><p class="glab" id="lOwn">2. Baja yang diproses<button type="button" class="ib" data-info="h_own" aria-expanded="false" aria-label="Penjelasan baja yang diproses">ⓘ</button></p><span class="h" id="h_own" hidden>Untuk jasa galvanis, bajanya milik customer, jadi besi yang tidak ikut larut tidak dihitung sebagai penghematan Anda.</span></div>
+    <div class="chips" style="margin-top:8px" role="radiogroup" aria-labelledby="lOwn"><button type="button" class="chip" role="radio" data-own="1" aria-checked="true">Produk sendiri</button><button type="button" class="chip" role="radio" data-own="0" aria-checked="false">Jasa (baja customer)</button></div></div>
+   <div id="g4"></div>
+  </details>
+  <details class="card up acc" id="dMore"><summary><span><b>Lanjutan</b><small>Hasil trial, pembanding biaya asam</small></span></summary>
+   <div id="g6"></div>
+   <div class="sw"><span>Bandingkan dengan biaya asam</span><button type="button" class="tg" id="cmpSw" role="switch" aria-checked="false" aria-label="Bandingkan dengan biaya asam"></button></div>
+  </details>
+  <section class="card up" id="recCard" aria-labelledby="t5" hidden><h2 id="t5">Dosis rekomendasi</h2><div data-rec></div></section>
+  <section class="card up"><details class="how"><summary>Cara hitung dan batasan</summary><ol id="how"></ol></details></section>
+ </div>
+ <aside class="side" aria-label="Hasil"><div class="res" id="resDesk"></div></aside>
+</main>
+
+<main class="wrap single" id="v-produk" hidden>
+ <section class="card up">
+  <h2 style="font-size:24px">POWERCOR 6020</h2>
+  <p class="sub" style="font-size:16px">Inhibitor korosi cair untuk pickling dan acid cleaning baja karbon di HCl dan H₂SO₄. Melindungi logam dasar tanpa mengurangi efisiensi pembersihan.</p>
+  <a class="pbtn" id="pContact" href="#">Hubungi kami</a>
+ </section>
+ <section class="card up"><h2>Aplikasi utama</h2><ul class="dot"><li>Industrial acid cleaning</li><li>Pickling dengan asam klorida (HCl) dan asam sulfat (H₂SO₄)</li><li>Perlindungan korosi logam ferrous selama perlakuan asam</li></ul><p class="sub" style="margin:8px 0 0">Dosis bergantung pada konsentrasi asam dan kondisi operasi. Kami bantu menetapkan dosis optimal lewat uji di kondisi Anda.</p></section>
+ <section class="card up" id="recCard2" hidden><h2>Dosis rekomendasi</h2><div data-rec></div></section>
+ <section class="card up"><h2>Sifat tipikal</h2><div class="kv"><span>Bentuk</span><b>Cair</b><span>Warna</span><b>Amber</b><span>pH</span><b class="n">2,0 - 5,0</b><span>Densitas (25 °C)</span><b class="n">0,9 - 1,1 g/mL</b><span>Kelarutan</span><b>Larut dalam air</b><span>Sifat ionik</span><b>Kationik</b></div></section>
+ <section class="card up"><h2>Penyimpanan dan penanganan</h2><p class="sub" style="margin:0">Cairan mudah terbakar. Simpan dalam kemasan asli yang tertutup rapat di tempat sejuk, kering, dan berventilasi baik, jauh dari panas, percikan api, oksidator kuat, dan bahan alkali. Gunakan alat pelindung diri saat menangani. SDS tersedia atas permintaan.</p></section>
+ <section class="card up"><h2>Tentang Zekindo</h2><p class="sub" style="margin:0">Diproduksi di Kawasan Industri Jababeka, Cikarang, dengan dukungan tim teknis aplikasi. Sistem manajemen ISO 9001, ISO 14001, dan ISO 45001.</p></section>
+</main>
+
+<main class="wrap single" id="v-buat" hidden>
+ <section class="card">
+  <h2>Buat link penawaran</h2>
+  <p class="sub">Khusus pengirim penawaran resmi dari Odoo. Halaman ini hanya membuat file penawaran dan link. Harga tidak tersimpan di link, jadi link tidak bisa diubah untuk memalsukan harga.</p>
+  <label class="gl" for="b_untuk">Nama perusahaan</label><input class="gin" id="b_untuk" autocomplete="off">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 12px">
+   <div><label class="gl" for="b_ref">No. penawaran Odoo</label><input class="gin" id="b_ref" autocomplete="off"></div>
+   <div><label class="gl" for="b_harga">Harga (Rp/kg, sama dengan penawaran)</label><input class="gin" id="b_harga" inputmode="numeric" autocomplete="off"></div>
+   <div><label class="gl" for="b_berlaku">Berlaku sampai</label><input class="gin" id="b_berlaku" type="date"></div>
+   <div><label class="gl" for="b_asam">Asam</label><select class="gin" id="b_asam"><option value="HCl">HCl 32%</option><option value="H2SO4">H₂SO₄ 98%</option></select></div>
+   <div><label class="gl" for="b_milik">Baja</label><select class="gin" id="b_milik"><option value="pelanggan">Jasa (baja customer)</option><option value="sendiri">Produk sendiri</option></select></div>
+   <div><label class="gl" for="b_mode">Cara bak dipakai</label><select class="gin" id="b_mode"><option value="buang">Penggantian asam saat Fe tinggi</option><option value="tambah">Penambahan asam rutin (top up)</option></select></div>
+   <div><label class="gl" for="b_ab">Asam per bulan (t, opsional)</label><input class="gin" id="b_ab" inputmode="decimal" autocomplete="off"></div>
+   <div><label class="gl" for="b_baja">Baja per bulan (t, opsional)</label><input class="gin" id="b_baja" inputmode="decimal" autocomplete="off"></div>
+   <div><label class="gl" for="b_dosis">Dosis % di bak (opsional)</label><input class="gin" id="b_dosis" inputmode="decimal" autocomplete="off"></div>
+   <div><label class="gl" for="b_konst">Konsentrasi bak % (opsional)</label><input class="gin" id="b_konst" inputmode="decimal" autocomplete="off"></div>
+   <div><label class="gl" for="b_vol">Volume 1 bak m³ (opsional)</label><input class="gin" id="b_vol" inputmode="decimal" autocomplete="off"></div>
+   <div><label class="gl" for="b_fe">Kadar Fe saat penggantian asam g/L (opsional)</label><input class="gin" id="b_fe" inputmode="decimal" autocomplete="off"></div>
+   <div><label class="gl" for="b_ganti">Biaya per penggantian asam Rp (opsional)</label><input class="gin" id="b_ganti" inputmode="numeric" autocomplete="off"></div>
+   <div><label class="gl" for="b_bpb">Penggantian asam per bulan (opsional)</label><input class="gin" id="b_bpb" inputmode="decimal" autocomplete="off"></div>
+   <div><label class="gl" for="b_ha">Harga asam Rp/kg (opsional)</label><input class="gin" id="b_ha" inputmode="numeric" autocomplete="off"></div>
+   <div><label class="gl" for="b_hk">Harga kapur Rp/kg (opsional)</label><input class="gin" id="b_hk" inputmode="numeric" autocomplete="off"></div>
+   <div><label class="gl" for="b_nb">Nilai baja Rp/kg (opsional)</label><input class="gin" id="b_nb" inputmode="numeric" autocomplete="off"></div>
+  </div>
+  <label class="gl" for="b_basis">Basis harga (opsional, muncul di laporan). Contoh: USD x,xx/kg, kurs acuan Rp xx.xxx</label><input class="gin" id="b_basis" autocomplete="off">
+  <label class="gl" for="b_syarat">Syarat dagang (opsional, muncul di laporan). Contoh: TOP 30 hari, franco Cikarang, drum 200 kg</label><input class="gin" id="b_syarat" autocomplete="off">
+  <label class="gl" for="b_cat">Catatan untuk pelanggan (opsional, muncul di laporan)</label><textarea id="b_cat" rows="3"></textarea>
+  <div class="e" id="b_err" hidden></div><div class="wn" id="b_wn" hidden></div>
+  <p style="margin-top:12px"><button type="button" class="pbtn" id="b_go">Buat file dan link</button></p>
+  <div id="b_out" hidden>
+   <p class="gl">1. Simpan isi ini sebagai file <span class="n" id="b_fn"></span> di folder offers di server</p><pre class="out n" id="b_json"></pre><button type="button" class="pbtn o" data-copy="b_json">Salin isi file</button>
+   <p class="gl" style="margin-top:14px">2. Kirim link ini ke pelanggan</p><pre class="out" id="b_link"></pre><button type="button" class="pbtn o" data-copy="b_link">Salin link</button>
+  </div>
+ </section>
+</main>
+
+<footer id="foot"></footer>
+
+<div class="mbar" id="mbar"><div class="g">
+ <div><div class="m" id="mbL1">Pemakaian/ton</div><b class="n" id="mb1">-</b></div>
+ <div><div class="m" id="mbL2"></div><div id="mb2w"><b class="n" id="mb2">-</b></div></div>
+ <button type="button" id="openSheet" aria-haspopup="dialog">Rincian</button>
+</div></div>
+<div class="sheetbg" id="sheetbg" hidden><div class="sheet res" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="shd"><b id="shT">Rincian hasil</b><button type="button" class="xbtn" id="closeSheet" aria-label="Tutup rincian">✕</button></div><div id="resMob"></div></div></div>
+<div class="repwrap" id="repwrap" role="dialog" aria-modal="true" aria-label="Laporan" hidden><div class="reptool"><div class="rwarn" id="rWarn" hidden></div><button type="button" class="pbtn" id="doPrint">Simpan sebagai PDF</button><button type="button" class="pbtn o" id="closeRep">Tutup</button><div class="hint" id="pHint"></div></div><div class="rep" id="rep"></div></div>
+<div class="sr" aria-live="polite" id="live"></div>
+
+<script>
+document.documentElement.classList.add("js");
+{
+const CONFIG={version:"v1.9.1",dataDate:"28 Nov 2026",email:"firza.mahadeta@zekindo.co.id",wa:"",
+ phone:"+62 21 2977 9313",offersPath:"offers/",
+ ppn:0.11,          /* PPN efektif 11% (tarif 12% x DPP 11/12) */
+ builder:true,      /* false untuk versi website publik: halaman #buat dimatikan */
+ trialPrice:false,  /* true bila kebijakan trial sudah ada dan rupiah trial boleh tampil */
+ /* Dosis rekomendasi, % di bak [min,max]. Isi setelah ada angka resmi dari R&D; null = kartu disembunyikan */
+ rec:{HCl:null,H2SO4:null},
+ /* Rentang wajar untuk peringatan (bukan blokir). Usulan awal, perlu verifikasi dengan data lapangan */
+ range:{feL:{HCl:[50,250],H2SO4:[30,120]},conc:{HCl:[5,20],H2SO4:[5,25]},doseMax:1,vol:[1,200],acidPerT:[5,100],dumpPerM3:[300000,10000000],valFeMax:50000}};
+/* st: kg asam 100% per kg Fe; rho: densitas asam pekat t/m3; kb: densitas larutan bak ~ 1 + kb x konsentrasi% */
+const ACID={HCl:{p:0.32,st:2*36.461/55.845,rho:1.16,kb:0.0049,name:"HCl",label:"HCl 32%"},H2SO4:{p:0.98,st:98.079/55.845,rho:1.84,kb:0.0068,name:"H₂SO₄",label:"H₂SO₄ 98%"}};
+const LIME=74.093/55.845, H2NM3=22.414/55.845;
+const VALS=["vol","price","steelVal","feL","dumpCost","dumps","acidP","limeP","saved"];
+const CORE=["acidM","steel","dose","conc"];
+const SC={HCl:{acid:"HCl",unit:"t",acidM:20,steel:500,dose:0.25,conc:15,mode:"buang",own:false},
+ H2SO4:{acid:"H2SO4",unit:"t",acidM:10,steel:400,dose:0.25,conc:12,mode:"tambah",own:true}};
+const hp=f=>typeof f.help==="function"?f.help():f.help;
+const F={
+ acidM:{kind:"dec",min:0.1,max:5000,step:1,sh:"Pemakaian asam",label:()=>`Pemakaian ${ACID[S.acid].label} per bulan`,help:"Total semua bak, termasuk isi baru dan penambahan",unit:()=>S.unit==="m3"?"m³":"ton",ph:"mis. 20"},
+ steel:{kind:"int",min:1,max:200000,step:50,sh:"Baja per bulan",label:()=>"Baja diproses per bulan",help:"Tonase baja yang di-pickling",unit:()=>"ton",ph:"mis. 500"},
+ vol:{kind:"dec",min:0.1,max:1000,step:1,sh:"Volume 1 bak",label:()=>"Volume 1 bak",help:"Volume larutan dalam satu bak",unit:()=>"m³",opt:true,ph:"mis. 15"},
+ dose:{kind:"dec",min:0.01,max:5,step:0.05,sh:"Dosis",label:()=>"Dosis di bak",help:"Angka contoh. Dosis final dari uji lab dan trial",unit:()=>"%"},
+ conc:{kind:"dec",min:1,max:40,step:1,sh:"Konsentrasi bak",label:()=>"Konsentrasi bak",help:()=>`Kadar ${ACID[S.acid].name} di larutan kerja, dipakai untuk konversi dosis ke ${ACID[S.acid].label}`,unit:()=>"%"},
+ price:{kind:"int",min:1,max:1e7,noStep:true,sh:"Harga POWERCOR",label:()=>"Harga POWERCOR",help:"Dari penawaran Zekindo, belum PPN dan ongkos kirim. Kosongkan bila belum ada",unit:()=>"Rp/kg",opt:true},
+ steelVal:{kind:"int",min:0,max:1e6,noStep:true,sh:"Nilai baja",label:()=>"Nilai baja",help:"Harga baja Anda per kg, bukan harga scrap. Dijumlahkan dengan penghematan asam; bila data bak belum ada, nilai baja saja sudah cukup untuk menghitung BEP",unit:()=>"Rp/kg",opt:true,ph:"mis. 10.000"},
+ feL:{kind:"dec",min:1,max:400,step:10,sh:"Kadar Fe",label:()=>"Kadar Fe saat diganti",help:"Dari titrasi atau catatan QC",unit:()=>"g/L",opt:true,ph:"mis. 150"},
+ dumpCost:{kind:"int",min:0,max:1e10,noStep:true,sh:"Biaya penggantian",label:()=>"Biaya per penggantian",help:"Total biaya sekali penggantian: asam fresh, pengangkutan spent acid (limbah B3), dan downtime",unit:()=>"Rp",opt:true,ph:"mis. 40.000.000"},
+ dumps:{kind:"dec",min:0,max:100,step:1,sh:"Penggantian per bulan",label:()=>"Penggantian per bulan",help:"Contoh: 3 bak yang masing-masing diganti tiap 2 bulan = 1,5 kali per bulan",unit:()=>"kali",opt:true,ph:"mis. 1,5"},
+ acidP:{kind:"int",min:0,max:1e6,noStep:true,sh:"Harga asam",label:()=>`Harga ${ACID[S.acid].label}`,help:()=>S.mode==="buang"?"Untuk membandingkan biaya inhibitor dengan biaya asam":"Tiap 1 kg Fe yang tidak larut menghemat asam",unit:()=>"Rp/kg",opt:true,ph:"mis. 3.000"},
+ limeP:{kind:"int",min:0,max:1e6,noStep:true,sh:"Harga kapur",label:()=>"Harga kapur",help:"Diisi bila spent acid dinetralkan di IPAL sendiri (1,33 kg Ca(OH)₂ per kg Fe)",unit:()=>"Rp/kg",opt:true,ph:"mis. 2.500"},
+ saved:{kind:"dec",min:0,max:100,step:0.1,sh:"Penurunan iron loss",label:()=>"Penurunan iron loss",help:"Selisih iron loss dengan dan tanpa inhibitor, dari berat kupon atau kadar Fe",unit:()=>"kg/t",opt:true,ph:"hasil trial"}};
+const S={acid:"HCl",unit:"t",own:false,mode:"buang",cmp:false,sc:"HCl",offer:null,
+ acidM:20,steel:500,dose:0.25,conc:15,vol:null,price:null,steelVal:null,feL:null,dumpCost:null,dumps:null,acidP:null,limeP:null,saved:null};
+const RAW={};const ERR={};let shown={},shownL={};
+const $=id=>document.getElementById(id);
+const fmt=(v,d=0)=>Number(v).toLocaleString("id-ID",{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmtS=(v,d=2)=>{if(v==null||!isFinite(v))return"";const s=fmt(v,d);return d?s.replace(/,?0+$/,""):s};
+const rp=v=>"Rp "+fmt(Math.round(v));
+const jt=v=>Math.abs(v)>=1e6?"Rp "+fmtS(v/1e6,1)+" juta":rp(v);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dec=k=>F[k].kind==="dec"?3:0;
+const ok=v=>v!=null&&isFinite(v);
+const pos=k=>ok(S[k])&&S[k]>0;
+/* Parser tidak tergantung bahasa. Dua jenis pemisah: yang terakhir = desimal. Satu jenis muncul >1 kali = ribuan.
+   Satu pemisah: titik + tepat 3 digit (dan bukan "0.xxx") = ribuan; koma + 3 digit di field bulat = ribuan; selain itu desimal. */
+function parseNum(str,kind){let s=String(str).trim().toLowerCase().replace(/rp|%|\s|kg\/t|kg|g\/l|t$|m³/g,"");if(s==="")return null;
+ const d=(s.match(/\./g)||[]).length,c=(s.match(/,/g)||[]).length;
+ if(d&&c){const last=s.lastIndexOf(".")>s.lastIndexOf(",")?".":",";const other=last==="."?",":".";s=s.split(other).join("").replace(last,".")}
+ else if(d+c>1){s=s.replace(/[.,]/g,"")}
+ else if(d+c===1){const sep=d?".":",";const [a,b]=s.split(sep);const thou=b.length===3&&a!==""&&a!=="0"&&(sep==="."||kind==="int");s=thou?a+b:a+"."+b}
+ if(!/^\d+(\.\d+)?$/.test(s))return NaN;return parseFloat(s)}
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function tween(el,key,to,f,lbl){const from=shown[key];const same=shownL[key]===lbl;shown[key]=to;shownL[key]=lbl;
+ if(reduce||!same||from==null||!isFinite(from)){el.textContent=f(to);return}
+ const t0=performance.now();const s=t=>{if(shown[key]!==to)return;const p=Math.min(1,(t-t0)/450),e=1-Math.pow(1-p,3);el.textContent=f(from+(to-from)*e);if(p<1)requestAnimationFrame(s)};requestAnimationFrame(s)}
+
+/* susunan field nilai manfaat per mode */
+function layout(){if(S.mode==="buang")return{imp:["vol","feL","dumpCost"].concat(S.own?["steelVal"]:[]),cmp:["dumps","acidP"]};
+ return{imp:["acidP","limeP"].concat(S.own?["steelVal"]:[]),cmp:["vol"]}}
+function impInfo(){
+ if(S.mode==="buang"){const need=["vol","feL","dumpCost"],filled=need.filter(pos),alt=S.own&&pos("steelVal"),done=filled.length===3||alt;
+  return{title:"Data penghematan",cnt:`${filled.length} dari 3 terisi`,done,miss:done?[]:need.filter(k=>!filled.includes(k)),any:false}}
+ const opts=["acidP","limeP"].concat(S.own?["steelVal"]:[]),filled=opts.filter(pos);
+ return{title:"Data penghematan",cnt:filled.length?"terisi":"isi minimal 1",done:filled.length>0,miss:filled.length?[]:opts,any:true}}
+function tagFor(k,grp){if(grp==="imp"&&S.mode==="buang"&&k!=="steelVal")return'<span class="tag">diperlukan</span>';
+ if(grp==="cmp"||grp==="imp")return"";if(F[k].opt&&k!=="saved")return'<span class="tag o">(opsional)</span>';return""}
+
+const OPENI=new Set();
+function fieldHTML(k,grp){const f=F[k];
+ const locked=k==="price"&&S.offer&&S.offer.harga;
+ if(locked)return `<div class="fld" id="lockPrice"><div class="fr"><div class="fl"><p class="glab">Harga POWERCOR</p><span class="h">Sesuai penawaran ${esc(S.offer.ref||"")}, belum PPN</span></div><div class="lock n">${rp(S.offer.harga)}/kg</div></div></div>`;
+ const lab=f.label(),op=OPENI.has("h_"+k),box=`<div class="box${f.noStep?" w":""}"><input id="i_${k}" inputmode="decimal" autocomplete="off" placeholder="${esc(f.ph||"")}" aria-describedby="h_${k} e_${k} w_${k}"><span class="u">${f.unit()}</span></div>`;
+ return `<div class="fld"><div class="fr"><div class="fl"><label for="i_${k}">${esc(lab)}${tagFor(k,grp)}${grp==="imp"?`<span class="ok" id="ok_${k}" hidden aria-hidden="true">✓</span>`:""}</label><button type="button" class="ib" data-info="h_${k}" aria-expanded="${op}" aria-label="Penjelasan ${esc(lab)}">ⓘ</button><span class="h" id="h_${k}"${op?"":" hidden"}>${esc(hp(f))}</span></div>
+ <div class="st">${f.noStep?box:`<button type="button" tabindex="-1" data-k="${k}" data-s="-1" aria-label="Kurangi ${esc(lab)}">−</button>${box}<button type="button" tabindex="-1" data-k="${k}" data-s="1" aria-label="Tambah ${esc(lab)}">+</button>`}</div></div>
+ <div class="e" id="e_${k}" hidden></div><div class="wn" id="w_${k}" hidden></div>${k==="acidM"?`<div class="chips" style="margin-top:8px" role="radiogroup" aria-label="Satuan asam"><button type="button" class="chip sm2" role="radio" data-unit="t" aria-checked="${S.unit==="t"}">ton</button><button type="button" class="chip sm2" role="radio" data-unit="m3" aria-checked="${S.unit==="m3"}">m³</button></div>`:""}</div>`}
+function impBody(L){const f=k=>fieldHTML(k,"imp");
+ if(S.mode==="buang"){const a=["vol","feL","dumpCost"].map(f).join("");return S.own?`<p class="sub2">Penggantian asam</p>${a}<p class="sub2">Nilai baja</p>${f("steelVal")}`:a}
+ return L.imp.map(f).join("")}
+let rendering=false;
+function renderFields(){rendering=true;try{
+ const L=layout(),I=impInfo();
+ $("g1").innerHTML=["acidM","steel"].map(k=>fieldHTML(k)).join("");
+ $("g2").innerHTML=["dose","conc"].map(k=>fieldHTML(k)).join("");
+ $("g3").innerHTML=fieldHTML("price");
+ $("g4").innerHTML=`<div class="grp" role="group" aria-labelledby="gT"><div class="gh"><b id="gT">3. ${esc(I.title)}</b><span id="gCnt">${esc(I.cnt)}</span></div>${impBody(L)}</div>
+  <div class="grp2" role="group" aria-labelledby="g2T"><p class="glab" id="g2T">Opsional (pembanding)</p>${L.cmp.map(k=>fieldHTML(k,"cmp")).join("")}</div>`;
+ $("g6").innerHTML=fieldHTML("saved");
+ Object.keys(F).forEach(k=>{const i=$("i_"+k);if(!i)return;i.value=RAW[k]!=null?RAW[k]:fmtS(S[k],dec(k));showErr(k)});
+ $("h_mode").textContent=S.mode==="buang"?"Larutan asam diganti saat kadar Fe sudah tinggi. Penghematan dihitung dari penggantian asam yang berkurang.":"Asam ditambahkan rutin (top up) atau diregenerasi. Penghematan dihitung dari asam dan kapur yang tidak terpakai."
+ }finally{rendering=false}}
+function showErr(k){const e=$("e_"+k),i=$("i_"+k);if(!e)return;e.hidden=!ERR[k];e.textContent=ERR[k]||"";if(i)i.setAttribute("aria-invalid",!!ERR[k])}
+function readField(k,blur){const i=$("i_"+k),f=F[k];if(!i)return;RAW[k]=i.value;const v=parseNum(i.value,f.kind);
+ if(v===null){if(f.opt){S[k]=null;ERR[k]="";RAW[k]=null}else{S[k]=NaN;ERR[k]=blur?"Isi angka di sini":""}}
+ else if(isNaN(v)){S[k]=NaN;ERR[k]="Format angka tidak dikenali. Contoh: 1.250 atau 2,5"}
+ else if(v<f.min||v>f.max){S[k]=NaN;ERR[k]=`Masukkan angka antara ${fmtS(f.min,3)} dan ${fmtS(f.max,0)}`}
+ else{S[k]=v;ERR[k]="";RAW[k]=null}showErr(k)}
+
+function compute(){const A=ACID[S.acid],r={};
+ r.coreErr=CORE.filter(k=>ERR[k]);r.optErr=VALS.filter(k=>ERR[k]&&$("i_"+k));
+ r.ok=CORE.every(k=>ok(S[k]))&&!r.coreErr.length;
+ const price=S.offer&&S.offer.harga?S.offer.harga:S.price;r.price=price;r.hasPrice=ok(price)&&price>0;
+ r.acidT=S.unit==="m3"?S.acidM*A.rho:S.acidM;
+ r.fBath=S.conc/(100*A.p);r.doseBath=S.dose;r.doseAcid=S.dose/r.fBath;
+ r.kgM=r.acidT*1000*r.doseAcid/100;r.kgT=r.kgM/S.steel;
+ if(r.hasPrice){r.costM=r.kgM*price;r.costMV=r.costM*(1+CONFIG.ppn);r.perTon=r.costM/S.steel;r.perTonV=r.perTon*(1+CONFIG.ppn)}
+ r.sAcid=A.st/A.p;r.maxFeT=r.acidT*1000/r.sAcid/S.steel;r.acidPerT=r.acidT*1000/S.steel;
+ r.vSteel=S.own&&pos("steelVal")?S.steelVal:0;r.vAcid=0;r.vLime=0;r.vDump=0;
+ if(S.mode==="buang"){if(pos("vol")&&pos("feL")){r.kgFeDump=S.vol*S.feL;r.dumpPerKgT=S.steel/r.kgFeDump;if(pos("dumps"))r.feT=S.dumps*r.kgFeDump/S.steel}
+  if(r.kgFeDump&&pos("dumpCost"))r.vDump=S.dumpCost/r.kgFeDump}
+ else{r.vAcid=(pos("acidP")?S.acidP:0)*r.sAcid;r.vLime=(pos("limeP")?S.limeP:0)*LIME}
+ r.valFe=r.vSteel+r.vAcid+r.vLime+r.vDump;r.perKgM=r.valFe*S.steel;
+ r.imp=impInfo();
+ if(r.hasPrice&&r.valFe>0)r.be=r.perTon/r.valFe;
+ if(ok(S.saved)){r.hasSaved=true;r.acidSavedM=S.saved*S.steel*r.sAcid;r.h2=S.saved*H2NM3;if(r.dumpPerKgT)r.dumpsSaved=S.saved*r.dumpPerKgT;
+  if(r.valFe>0){r.benT=S.saved*r.valFe;if(r.hasPrice){r.net=r.benT-r.perTon;r.netM=r.net*S.steel}}}
+ if(pos("acidP")&&r.hasPrice)r.acidShare=r.costM/(r.acidT*1000*S.acidP);
+ if(pos("vol")){r.fillAcidKg=S.vol*1000*(1+A.kb*S.conc)*S.conc/100/A.p;r.trialKg=r.fillAcidKg*r.doseAcid/100}
+ r.W=checks(r);return r}
+
+/* cek kewajaran: peringatan, tidak memblokir */
+function checks(r){const A=S.acid,G=CONFIG.range,f={},x=[];
+ if(!r.ok)return{f,x,any:false};
+ const out=(v,[a,b])=>v<a||v>b;
+ if(pos("feL")&&$("i_feL")&&out(S.feL,G.feL[A]))f.feL=`${fmtS(S.feL,1)} g/L di luar kebiasaan kadar Fe saat penggantian asam ${ACID[A].name} (${G.feL[A][0]} sampai ${G.feL[A][1]} g/L). Cek lagi angka dan satuannya.`;
+ if(out(S.conc,G.conc[A]))f.conc=`Konsentrasi ${fmtS(S.conc,1)}% tidak biasa untuk bak ${ACID[A].name} (${G.conc[A][0]} sampai ${G.conc[A][1]}%). Cek lagi.`;
+ if(S.dose>G.doseMax)f.dose=`Dosis ${fmtS(S.dose)}% di bak jauh di atas kebiasaan. Cek lagi.`;
+ if(pos("vol")&&$("i_vol")&&out(S.vol,G.vol))f.vol=`Volume ${fmtS(S.vol,1)} m³ tidak biasa untuk satu bak. Cek lagi.`;
+ if(out(r.acidPerT,G.acidPerT))f.steel=`Pemakaian ${ACID[A].label} ${fmt(r.acidPerT,0)} kg per ton baja tidak biasa (${G.acidPerT[0]} sampai ${G.acidPerT[1]} kg/t). Cek asam per bulan dan baja per bulan.`;
+ if(S.mode==="buang"&&pos("dumpCost")&&pos("vol")&&out(S.dumpCost/S.vol,G.dumpPerM3))f.dumpCost=`Biaya penggantian asam ${jt(S.dumpCost/S.vol)} per m³ tidak biasa. Cek lagi angka dan jumlah nolnya.`;
+ if(S.mode==="buang"&&r.fillAcidKg&&pos("dumps")&&r.fillAcidKg*S.dumps>r.acidT*1000*1.05)x.push(`Asam untuk mengisi ulang bak (${fmt(r.fillAcidKg*S.dumps/1000,1)} t per bulan) lebih banyak dari asam fresh yang dibeli per bulan.`);
+ if(r.valFe>G.valFeMax)x.push(`Penghematan per 1 kg Fe ${rp(r.valFe)} terlalu tinggi. Biasanya ada angka yang salah di biaya penggantian asam, volume, atau kadar Fe.`);
+ if(r.be!=null&&r.be<0.1)x.push("BEP di bawah 0,1 kg/t. Kemungkinan ada angka yang salah.");
+ if(r.dumpsSaved&&pos("dumps")&&r.dumpsSaved>S.dumps)x.push("Hasil trial mengurangi penggantian asam lebih banyak dari jumlah penggantian sekarang. Cek data.");
+ const fk=Object.keys(f);return{f,x,any:fk.length+x.length>0,list:fk.map(k=>F[k].sh).concat(x.length?["kombinasi angka"]:[]),first:fk[0]}}
+
+function primary(r){const A=ACID[S.acid];
+ const p1=r.hasPrice?{l:"Biaya POWERCOR per ton baja",sh:"Biaya/ton baja",v:r.perTon,f:rp,s:`belum PPN (${rp(r.perTonV)} dengan PPN)`}:{l:"Pemakaian POWERCOR per ton baja",sh:"Pemakaian/ton",v:r.kgT,f:v=>fmt(v,2)+" kg",s:`${fmt(r.kgM,0)} kg per bulan`};
+ let p2;
+ const beF=v=>v<0.1?"< 0,1 kg/t":fmt(v,1)+" kg/t";
+ if(r.net!=null)p2=r.net>=0?{l:"Penghematan bersih per ton baja",sh:"Net saving/ton",v:r.net,f:rp,s:`${jt(r.netM)} per bulan, dari hasil trial`}:{l:"Belum break even, minus per ton",sh:"Minus/ton",v:-r.net,f:rp,s:`minus ${jt(-r.netM)} per bulan, dari hasil trial`};
+ else if(r.be!=null)p2={l:"Break even (BEP)",sh:"BEP",v:r.be,f:beF,s:"penghematan dimulai di atas angka ini"};
+ else if(r.hasPrice){const n=r.imp.miss.length;p2={l:"Break even (BEP)",sh:"BEP",v:null,miss:true,txt:r.imp.any?"Isi 1 data":`Kurang ${n} data`,s:(r.imp.any?"Pilih salah satu: ":"Yang belum diisi: ")+r.imp.miss.map(k=>F[k].sh).join(", ")}}
+ else p2={l:"Penghematan asam",sh:"Hemat asam/bln",v:S.steel*r.sAcid,f:v=>fmt(v,0)+" kg",s:`${A.label} per bulan, tiap iron loss turun 1 kg/t`};
+ return[p1,p2]}
+
+function lineSVG(r){const be=r.be,anc=r.maxFeT,fe=r.feT;let xMax,endL="";
+ if(fe&&fe>be*1.05){xMax=fe;endL=" (larut sekarang)"}else if(anc>be*1.05){xMax=Math.min(anc,Math.max(be*2.5,be+4));endL=xMax>=anc*0.99?" (batas asam)":" (skala dipotong)"}else xMax=be*1.3;
+ const W=300,H=74,x0=10,x1=290,y=34,X=v=>x0+(x1-x0)*Math.min(v,xMax)/xMax,bx=X(be);
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Garis break even: belum break even sampai ${fmt(be,1)} kg Fe per ton, di atasnya untung">`;
+ s+=`<rect x="${x0}" y="${y-6}" width="${Math.max(0,bx-x0)}" height="12" rx="6" fill="rgba(255,255,255,.28)"/>`;
+ if(be<xMax)s+=`<rect x="${bx}" y="${y-6}" width="${x1-bx}" height="12" rx="6" fill="#7CC4F0"/>`;
+ s+=`<line x1="${bx}" y1="${y-14}" x2="${bx}" y2="${y+10}" stroke="#fff" stroke-width="2"/><text x="${Math.max(x0,Math.min(bx,x1-80))}" y="${y-18}" font-size="11" font-weight="700" fill="#fff">BEP ${be<0.1?"< 0,1":fmt(be,1)} kg/t</text>`;
+ [1,2].forEach(k=>{const v=be+k;if(v<xMax*0.97){const xx=X(v);s+=`<line x1="${xx}" y1="${y+6}" x2="${xx}" y2="${y+12}" stroke="#fff"/><text x="${xx}" y="${y+25}" font-size="10" fill="#fff" text-anchor="middle">+${esc(jt(k*r.perKgM))}</text>`}});
+ s+=`<text x="${x0}" y="${H-2}" font-size="9" fill="rgba(255,255,255,.85)">0</text><text x="${x1}" y="${H-2}" font-size="9" fill="rgba(255,255,255,.85)" text-anchor="end">${fmtS(xMax,1)} kg Fe/t${endL}</text></svg>`;
+ return s}
+const qual=()=>S.acid==="HCl"?"Saat trial juga dicek: Fe yang terbawa ke flux dan kettle, dross, dan over pickling.":"Saat trial juga dicek: smut di permukaan dan risiko hydrogen embrittlement (getas hidrogen).";
+const goBtns=ks=>ks.map(k=>`<button type="button" class="go" data-goto="${k}">${esc(F[k].sh)} ›</button>`).join("");
+const badge=r=>r.W.any?'<span class="badge">Cek data</span>':"";
+const xWarn=r=>r.W.x.length?`<div class="warnb">${r.W.x.map(esc).join("<br>")}</div>`:"";
+function benefitHTML(r){const A=ACID[S.acid],ul=li=>`<ul class="n">${li.map(x=>"<li>"+esc(x)+"</li>").join("")}</ul>`,foot='<div class="sm">Simulasi dari data Anda. Penghematan aktual diukur saat trial.</div>';
+ if(r.hasSaved){const li=[];
+  if(r.dumpsSaved)li.push(`Penggantian asam berkurang ${fmt(r.dumpsSaved,1)} kali per bulan`+(pos("dumps")&&r.dumpsSaved<=S.dumps?` (dari ${fmtS(S.dumps,1)} jadi ${fmtS(S.dumps-r.dumpsSaved,1)})`:""));
+  li.push(`${A.label} tidak terpakai ${fmt(r.acidSavedM,0)} kg per bulan`);
+  const head=r.net!=null?(r.net>=0?`Penghematan bersih ${jt(r.netM)} per bulan`:`Belum break even: minus ${jt(-r.netM)} per bulan`):"";
+  return `<div class="bm"><div class="t"><span>Hasil trial: iron loss turun ${fmtS(S.saved)} kg/t</span>${badge(r)}</div>${head?`<div class="mid n">${head}</div>`:""}${ul(li)}${xWarn(r)}</div>`}
+ if(r.be!=null){const li=[`Tiap 1 kg/t di atas BEP: +${jt(r.perKgM)} per bulan`];
+  if(r.feT)li.push(`BEP = ${fmt(Math.min(999,r.be/r.feT*100),0)}% dari Fe yang larut sekarang (${fmt(r.feT,1)} kg/t)`);
+  else if(r.dumpPerKgT)li.push(`Tiap 1 kg/t: penggantian asam berkurang ${fmt(r.dumpPerKgT,2)} kali per bulan`);
+  const over=r.be>=(r.feT||r.maxFeT);
+  return `<div class="bm"><div class="t"><span>Analisis break even</span>${badge(r)}</div>${lineSVG(r)}${ul(li)}${over?`<div class="warnb">BEP lebih tinggi dari Fe yang larut di bak Anda. Coba dosis lebih rendah atau cek datanya.</div>`:""}${xWarn(r)}${foot}</div>`}
+ if(r.hasPrice)return `<div class="bm"><div class="t"><span>Break even</span>${badge(r)}</div><div class="sm" style="font-weight:700">${r.imp.any?"Pilih salah satu:":"Yang belum diisi:"}</div>${goBtns(r.imp.miss)}${xWarn(r)}</div>`;
+ return `<div class="bm"><div class="t"><span>Efek penurunan iron loss 1 kg</span>${badge(r)}</div>${ul([`${fmt(r.sAcid,2)} kg ${A.label} tidak terpakai`,`${fmt(H2NM3,2)} Nm³ gas H₂ tidak terbentuk`])}<div class="sm">Isi harga dari penawaran untuk melihat rupiah dan break even.</div>${xWarn(r)}</div>`}
+
+function resultHTML(r){const A=ACID[S.acid];if(!r.ok){const bad=r.coreErr.length;return `<div class="k">${bad?"Cek isian yang ditandai merah:":"Isi dua data ini untuk melihat hasil:"}</div>${goBtns(bad?r.coreErr:CORE.filter(k=>!ok(S[k])))}`}
+ const [p1,p2]=primary(r);
+ const top=[["Pemakaian POWERCOR",fmt(r.kgM,0)+" kg/bulan"]];
+ if(r.hasPrice)top.push(["Biaya per bulan",`${jt(r.costM)} (${jt(r.costMV)} dengan PPN)`]);
+ if(r.trialKg)top.push(["Isi awal 1 bak (trial)",fmt(r.trialKg,0)+" kg"+(CONFIG.trialPrice&&r.hasPrice?" · "+rp(Math.round(r.trialKg)*r.price):"")]);
+ const det=[[`Pemakaian ${A.label}`,fmt(r.acidT,1)+" t/bulan"],["Dosis",fmtS(S.dose)+"% di bak ≈ "+fmt(r.doseAcid,2)+"% dari "+A.label]];
+ if(r.hasPrice)det.push([`Biaya per ton baja (harga ${rp(r.price)}/kg)`,rp(r.perTon)+"/t"],["Dengan PPN",rp(r.perTonV)+"/t"]);
+ if(r.kgFeDump)det.push(["Fe terbuang per penggantian asam",fmt(r.kgFeDump,0)+" kg"]);
+ if(r.valFe>0)det.push(["Penghematan per 1 kg Fe yang tidak larut",rp(r.valFe)]);
+ if(r.be!=null&&!r.feT)det.push(["Batas Fe yang bisa larut dari asam Anda",fmt(r.maxFeT,1)+" kg/t"]);
+ if(r.hasSaved)det.push(["Gas H₂ yang tidak terbentuk",fmt(r.h2,2)+" Nm³/t"]);
+ const share=S.cmp?(r.acidShare!=null?`<div class="note">Biaya inhibitor setara ${fmt(r.acidShare*100,1)}% dari biaya asam.</div>`:`<div class="note">Isi harga POWERCOR dan harga asam di Lanjutan untuk membandingkan.</div>`):"";
+ const oe=r.optErr.length?`<div class="note">Data belum valid: ${goBtns(r.optErr)}</div>`:"";
+ const rowh=a=>a.map(x=>`<div class="row"><span>${esc(x[0])}</span><b>${esc(x[1])}</b></div>`).join("");
+ return `<div class="pair"><div><div class="k">${p1.l}</div><div class="big n" data-r="p1">-</div><div class="sm n">${esc(p1.s)}</div></div>
+ <div><div class="k">${p2.l}</div><div class="big n${p2.miss?" t2":""}" data-r="p2">-</div><div class="sm n">${esc(p2.s)}</div></div></div>
+ ${oe}${benefitHTML(r)}
+ <div class="rows n">${rowh(top)}</div>
+ <details class="rin"><summary>Rincian hitung</summary><div class="rows n" style="margin-top:0">${rowh(det)}</div></details>${share}
+ <a class="btn b1" data-r="cta" href="#" target="_blank" rel="noopener">${S.offer?"Ajukan trial":"Minta penawaran atau sampel"}</a>
+ <div class="two"><button type="button" class="btn b2" data-r="copy">Salin ringkasan</button><button type="button" class="btn b2" data-r="rep">Laporan PDF</button></div>
+ <div class="mail">Estimasi, bukan jaminan kinerja.</div><div class="mail" style="margin-top:2px">Kontak: ${esc(CONFIG.email)} · ${esc(CONFIG.phone)}${CONFIG.wa?" · WA +"+esc(CONFIG.wa):""}</div>`}
+
+let R={};
+function calc(){const A=ACID[S.acid];R=compute();
+ const di=$("doseInfo");di.hidden=!R.ok;
+ if(R.ok){const rc=CONFIG.rec[S.acid],d=fmtS(S.dose),eq=`setara ${fmt(R.doseAcid,2)}% terhadap ${A.label}`;let cls="info",t;
+  if(rc){const r=`${fmtS(rc[0])} sampai ${fmtS(rc[1])}%`;if(S.dose<rc[0]){cls+=" warn";t=`Dosis ${d}% di bak (${eq}) di bawah rekomendasi ${r}. Kinerjanya perlu dibuktikan lewat trial.`}else if(S.dose>rc[1]){t=`Dosis ${d}% di bak (${eq}) di atas rekomendasi ${r}. Biaya bisa diturunkan.`}else{t=`Dosis ${d}% di bak (${eq}) dalam rentang rekomendasi ${r}.`}}
+  else t=`Setara ${fmt(R.doseAcid,2)}% dari ${A.label} yang ditambahkan. Dosis optimal ditetapkan lewat trial.`;
+  di.className=cls;di.textContent=t}
+ Object.keys(F).forEach(k=>{const w=$("w_"+k);if(w){const m=R.W.f[k];w.hidden=!m;w.textContent=m||""}const o=$("ok_"+k);if(o)o.hidden=!pos(k)});
+ const gc=$("gCnt");if(gc){gc.textContent=R.imp.cnt;$("gT").textContent="3. "+R.imp.title}
+ const wd=R.W.f.dose||R.W.f.conc;$("doseSum").textContent=R.ok?`${fmtS(S.dose)}% di bak · ${A.name} ${fmt(S.conc,0)}%${wd?" ⚠":""}`:"";
+ const wb=["vol","feL","dumpCost","steel"].some(k=>R.W.f[k])||R.W.x.length;
+ $("bepSum").textContent=!R.ok?"":R.be!=null?`BEP ${R.be<0.1?"< 0,1":fmt(R.be,1)} kg/t${wb?" · ⚠ cek data":""}`:R.hasPrice?`${R.imp.cnt}, ${R.imp.any?"isi minimal satu":"isi 3 data"}`:"Butuh harga dari penawaran";
+ const [p1,p2]=R.ok?primary(R):[null,null];
+ ["resDesk","resMob"].forEach(id=>{const box=$(id);box.innerHTML=resultHTML(R);if(!R.ok)return;
+  tween(box.querySelector("[data-r=p1]"),id+"1",p1.v,p1.f,p1.l);const e2=box.querySelector("[data-r=p2]");if(p2.v!=null)tween(e2,id+"2",p2.v,p2.f,p2.l);else{e2.textContent=p2.txt||"-";shownL[id+"2"]=null;shown[id+"2"]=null}
+  box.querySelector("[data-r=copy]").onclick=e=>copyTxt(summary(),e.currentTarget,"Ringkasan tersalin");
+  box.querySelector("[data-r=rep]").onclick=openReport;box.querySelector("[data-r=cta]").href=ctaHref()});
+ const w2=$("mb2w"),setW2=h=>{if(w2.innerHTML!==h)w2.innerHTML=h};
+ if(R.ok){$("mbL1").textContent=p1.sh;$("mbL2").textContent=p2.sh;tween($("mb1"),"m1",p1.v,p1.f,p1.l);
+  if(p2.v!=null){if(!$("mb2"))w2.innerHTML='<b class="n" id="mb2"></b>';tween($("mb2"),"m2",p2.v,p2.f,p2.l)}
+  else if(p2.miss){setW2(`<button type="button" class="mgo" data-goto="${R.imp.miss[0]}" aria-label="${esc(p2.s)}">${esc(p2.txt)} ›</button>`);shownL.m2=null;shown.m2=null}
+  else{w2.innerHTML='<b class="n" id="mb2">-</b>';shownL.m2=null;shown.m2=null}}
+ else{const ks=R.coreErr.length?R.coreErr:CORE.filter(k=>!ok(S[k]));$("mbL1").textContent="Hasil";$("mb1").textContent=R.coreErr.length?"Cek isian merah":"Isi 2 data";$("mbL2").textContent="";setW2(ks.length?`<button type="button" class="mgo" data-goto="${ks[0]}">${esc(F[ks[0]].sh)} ›</button>`:"");shownL.m1=null;shown.m1=null;shownL.m2=null;shown.m2=null}
+ if(!location.hash.match(/^#(produk|buat)/))$("h1").textContent=R.hasPrice?"Berapa biaya inhibitor per ton baja, dan di mana break even-nya?":"Berapa pemakaian inhibitor per ton baja, dan apa manfaatnya?";
+ const how=[`Pemakaian ${A.label} per bulan dalam ton. Bila diisi m³, dikali densitas ${fmt(A.rho,2)} t/m³.`,"Dosis diisi sebagai kadar di larutan bak. Dosis terhadap asam pekat = dosis di bak × (kemurnian asam pekat ÷ konsentrasi bak).","Pemakaian POWERCOR = pemakaian asam pekat per bulan × dosis terhadap asam pekat, karena inhibitor ditambahkan setiap kali asam ditambahkan.","Biaya per ton baja = pemakaian × harga ÷ baja diproses. PPN dihitung efektif 11%.",`Setiap 1 kg Fe yang tidak larut berarti ${fmt(A.st/A.p,2)} kg asam pekat tidak terpakai dan ${fmt(H2NM3,2)} Nm³ gas H₂ tidak terbentuk (stoikiometri).`];
+ how.push(S.mode==="buang"?"Penggantian asam saat Fe tinggi: penghematan per 1 kg Fe = biaya per penggantian asam ÷ (volume bak × kadar Fe saat penggantian). Harga asam tidak dihitung lagi agar tidak dobel.":"Penambahan asam rutin (top up): penghematan per 1 kg Fe = harga asam × kebutuhan asam per kg Fe + harga kapur × 1,33.");
+ how.push("Produk sendiri: nilai baja ikut dihitung. Jasa (baja customer): nilai baja dihitung nol.","BEP = biaya per ton baja ÷ penghematan per 1 kg Fe yang tidak larut.","Fe yang larut sekarang = penggantian asam per bulan × volume × kadar Fe saat penggantian ÷ baja per bulan. Termasuk Fe dari karat dan scale, yang tetap larut walau memakai inhibitor.","Batas atas Fe per ton = asam pekat per bulan ÷ kebutuhan asam per kg Fe ÷ baja per bulan.","Isi awal 1 bak (trial) = volume bak × densitas larutan × dosis di bak.","Peringatan kuning muncul bila angka di luar rentang yang biasa. Hasil tetap dihitung.","Semua angka adalah estimasi dari data yang diisi, bukan jaminan kinerja.");
+ $("how").innerHTML=how.map(x=>"<li>"+esc(x)+"</li>").join("");
+ clearTimeout(calc.t);calc.t=setTimeout(()=>{$("live").textContent=R.ok?`${p1.l} ${p1.f(p1.v)}. ${p2.l} ${p2.v!=null?p2.f(p2.v):p2.s}.${R.W.any?" Ada angka yang perlu dicek.":""}`:"Isi angka yang diperlukan untuk melihat hasil"},700)}
+
+function summary(){const A=ACID[S.acid];if(!R.ok)return"";const [p1,p2]=primary(R);
+ const L=[`Estimasi POWERCOR 6020${S.offer?" untuk "+S.offer.untuk:""}`,`- Asam: ${A.label}, ${fmt(R.acidT,1)} t per bulan, konsentrasi bak ${fmt(S.conc,0)}%`,`- Baja diproses: ${fmt(S.steel)} t per bulan`,`- Dosis: ${fmtS(S.dose)}% di bak (≈ ${fmt(R.doseAcid,2)}% dari ${A.label})`,`- Pemakaian: ${fmt(R.kgM,0)} kg per bulan`,`- ${p1.l}: ${p1.f(p1.v)}${R.hasPrice?` (belum PPN; ${jt(R.costMV)} per bulan dengan PPN)`:""}`,`- ${p2.l}: ${p2.v!=null?p2.f(p2.v):p2.s}`];
+ if(R.be!=null&&R.net==null)L.push(`- Tiap 1 kg/t di atas BEP: penghematan +${jt(R.perKgM)} per bulan`);
+ if(R.trialKg)L.push(`- Isi awal 1 bak untuk trial: ${fmt(R.trialKg,0)} kg`);
+ L.push("Estimasi dari data yang diisi, bukan jaminan kinerja.");return L.join("\n")}
+function ctaHref(){const txt=(S.offer?"Halo, saya ingin mengajukan trial POWERCOR 6020.\n\n":"Halo Zekindo, saya ingin minta penawaran atau sampel POWERCOR 6020.\n\n")+summary();
+ return CONFIG.wa?"https://wa.me/"+CONFIG.wa+"?text="+encodeURIComponent(txt):"mailto:"+CONFIG.email+"?subject="+encodeURIComponent("POWERCOR 6020")+"&body="+encodeURIComponent(txt)}
+function copyTxt(t,btn,okm){if(!navigator.clipboard)return;navigator.clipboard.writeText(t).then(()=>{const o=btn.textContent;btn.textContent=okm;setTimeout(()=>btn.textContent=o,1600)}).catch(()=>{})}
+
+/* laporan A4 */
+function lineChart(){if(!(R.be!=null&&R.be>=0.1))return"";const be=R.be,maxX=Math.max(2,Math.ceil(be*2)),W=330,H=170,x0=56,y0=140,x1=306,y1=16;
+ const yMax=R.perTon*2,X=v=>x0+(x1-x0)*v/maxX,Y=v=>y0-(y0-y1)*Math.min(v,yMax)/yMax;
+ const xEnd=Math.min(maxX,yMax/R.valFe),bx=X(be),by=Y(R.perTon);
+ return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Grafik break even"><line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" stroke="#98A8B8"/><line x1="${x0}" y1="${y1}" x2="${x0}" y2="${y0}" stroke="#98A8B8"/>
+ <text x="${x0-4}" y="${y1+4}" font-size="9" fill="#475467" text-anchor="end">${esc(jt(yMax))}</text><text x="${x0-4}" y="${by+3}" font-size="9" fill="#475467" text-anchor="end">${esc(jt(R.perTon))}</text><text x="${x0-4}" y="${y0+3}" font-size="9" fill="#475467" text-anchor="end">0</text>
+ <text x="${x0}" y="${y1-5}" font-size="9" fill="#475467">Rp per ton baja</text>
+ <line x1="${X(0)}" y1="${Y(0)}" x2="${X(xEnd)}" y2="${Y(xEnd*R.valFe)}" stroke="#2676A5" stroke-width="2.5"/><text x="${X(xEnd)-4}" y="${Y(xEnd*R.valFe)+14}" font-size="9.5" fill="#2676A5" text-anchor="end" font-weight="700">penghematan</text>
+ <line x1="${x0}" y1="${by}" x2="${x1}" y2="${by}" stroke="#11557B" stroke-width="2" stroke-dasharray="5 4"/><text x="${x1}" y="${by-5}" font-size="9.5" fill="#11557B" text-anchor="end" font-weight="700">biaya inhibitor</text>
+ <line x1="${bx}" y1="${by}" x2="${bx}" y2="${y0}" stroke="#11557B" stroke-dasharray="2 3"/><circle cx="${bx}" cy="${by}" r="4.5" fill="#11557B"/>
+ <text x="${x0}" y="${y0+13}" font-size="9" fill="#475467" text-anchor="middle">0</text><text x="${bx}" y="${y0+13}" font-size="9.5" font-weight="700" fill="#11557B" text-anchor="middle">${fmt(be,1)}</text><text x="${x1}" y="${y0+13}" font-size="9" fill="#475467" text-anchor="middle">${maxX}</text>
+ <text x="${(x0+x1)/2}" y="${H-4}" font-size="9" fill="#475467" text-anchor="middle">penurunan iron loss (kg Fe per ton baja)</text></svg>`}
+function doseBars(){if(!R.hasPrice)return"";const ds=[S.dose/2,S.dose,S.dose*2];const vals=ds.map(d=>R.acidT*1000*(d/R.fBath)/100*R.price/S.steel);const mx=Math.max(...vals);
+ return ds.map((d,i)=>`<div style="font-size:11px;color:#475467">${fmtS(d,3)}% di bak${i===1?" (dipakai)":""}</div><div class="rbar"><span class="t"><i style="width:${vals[i]/mx*100}%;${i===1?"background:#11557B":""}"></i></span><b class="n">${rp(vals[i])}/t</b></div>`).join("")}
+const dID=s=>new Date(s).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+function openReport(){if(!R.ok)return;const A=ACID[S.acid],[p1,p2]=primary(R),today=dID(new Date());
+ let concl;
+ if(R.hasPrice){concl=`Biaya POWERCOR 6020 ${rp(R.perTon)} per ton baja, atau ${jt(R.costM)} per bulan belum PPN (${jt(R.costMV)} dengan PPN).`;
+  if(R.net!=null)concl+=R.net>=0?` Dari hasil trial, penghematan bersih ${jt(R.netM)} per bulan.`:` Dari hasil trial, belum break even: minus ${jt(-R.netM)} per bulan.`;
+  else if(R.be!=null)concl+=` Break even tercapai bila iron loss turun ${R.be<0.1?"kurang dari 0,1":fmt(R.be,1)} kg per ton baja; tiap 1 kg/t di atasnya menambah penghematan ${jt(R.perKgM)} per bulan.`}
+ else concl=`Pemakaian POWERCOR 6020 ${fmt(R.kgT,2)} kg per ton baja, atau ${fmt(R.kgM,0)} kg per bulan.`;
+ const O=S.offer||{};
+ const rows=[["Asam",`${A.label}, konsentrasi bak ${fmt(S.conc,0)}%`],[`Pemakaian ${A.label}`,fmt(R.acidT,1)+" t/bulan"],["Baja per bulan",`${fmt(S.steel)} t (${S.own?"produk sendiri":"jasa, baja customer"})`],["Cara bak dipakai",S.mode==="buang"?"Penggantian asam saat Fe tinggi":"Penambahan asam rutin (top up)"],["Dosis",`${fmtS(S.dose)}% di bak ≈ ${fmt(R.doseAcid,2)}% dari ${A.label}`],["Pemakaian POWERCOR",fmt(R.kgM,0)+" kg/bulan"]];
+ if(R.hasPrice)rows.push(["Harga",rp(R.price)+"/kg belum PPN"+(O.ref?" ("+O.ref+")":"")]);
+ if(O.harga&&O.berlaku)rows.push(["Harga berlaku sampai",dID(O.berlaku)]);
+ if(O.basis)rows.push(["Basis harga",O.basis]);if(O.syarat)rows.push(["Syarat dagang",O.syarat]);
+ if(R.hasPrice)rows.push(["Dengan PPN",`${rp(R.perTonV)}/t · ${jt(R.costMV)}/bulan`]);
+ if(pos("vol"))rows.push(["Volume 1 bak",fmtS(S.vol,1)+" m³"]);if(R.kgFeDump)rows.push(["Kadar Fe saat penggantian asam",fmtS(S.feL,0)+" g/L"]);
+ if(S.mode==="buang"&&pos("dumpCost"))rows.push(["Biaya per penggantian asam",jt(S.dumpCost)]);
+ if(R.valFe>0)rows.push(["Penghematan per 1 kg Fe yang tidak larut",rp(R.valFe)]);if(R.hasSaved)rows.push(["Penurunan iron loss (hasil trial)",fmtS(S.saved)+" kg/t"]);
+ const hasRec=Object.values(CONFIG.rec).some(Boolean);
+ const trial=R.trialKg?`<div class="box2">Isi awal 1 bak (${fmtS(S.vol,1)} m³, ${A.name} ${fmt(S.conc,0)}%): <b>${fmt(R.trialKg,0)} kg</b> POWERCOR 6020${CONFIG.trialPrice&&R.hasPrice?", "+rp(Math.round(R.trialKg)*R.price)+" belum PPN":""}. Penambahan berikutnya mengikuti asam yang ditambahkan.</div>`:"";
+ const bm=R.be!=null&&R.net==null?`<div class="box2" style="margin-top:8px">${esc(R.feT?`Bak Anda sekarang melarutkan sekitar ${fmt(R.feT,1)} kg Fe per ton (termasuk karat dan scale). BEP = ${fmt(Math.min(999,R.be/R.feT*100),0)}% dari jumlah itu.`:`Dengan pemakaian asam sekarang, maksimal sekitar ${fmt(R.maxFeT,1)} kg Fe per ton bisa larut (termasuk karat dan scale).`)}${R.dumpPerKgT?" "+esc(`Tiap 1 kg/t iron loss turun, penggantian asam berkurang ${fmt(R.dumpPerKgT,2)} kali per bulan.`):""} ${esc(qual())}</div>`:"";
+ const ex=["HCl","H2SO4"].includes(S.sc)?`<div class="ex">Angka di laporan ini adalah contoh, bukan data perusahaan Anda.</div>`:"";
+ const wx=R.W.any?`<div class="ex">Beberapa angka di luar rentang yang biasa: ${esc(R.W.list.join(", "))}. Hasil perlu dicek bersama tim kami.</div>`:"";
+ $("rep").innerHTML=`<div class="rh"><div><div style="font-weight:900;letter-spacing:.06em;font-size:18px">ZEKINDO</div><div style="font-size:10px;letter-spacing:.2em">CHEMICALS</div></div><div style="text-align:right;font-size:12px">Estimasi biaya dan penghematan POWERCOR 6020<br>${S.offer?"Disiapkan untuk "+esc(S.offer.untuk)+" · ":""}${today}</div></div>
+ <div class="rb">${ex}${wx}<div class="concl">${esc(concl)}</div><div style="color:#475467;margin-top:4px">Dihitung dari data di bawah. Estimasi, bukan jaminan kinerja. Dosis dan kinerja ditetapkan lewat trial di bak Anda.</div>
+ <div class="kp n"><div>${esc(p1.l)}<b>${esc(p1.f(p1.v))}</b></div><div>${esc(p2.l)}<b style="color:#11557B">${p2.v!=null?esc(p2.f(p2.v)):"-"}</b></div><div>Pemakaian per bulan<b style="color:#101828">${fmt(R.kgM,0)} kg</b></div></div>
+ <div class="g2"><div><h3>Data yang dipakai</h3><table class="n">${rows.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td></tr>`).join("")}</table></div><div>${R.be!=null&&R.be>=0.1?"<h3>Break even</h3>"+lineChart()+bm:(R.hasPrice?"<h3>Biaya per ton baja di tiap dosis</h3>"+doseBars():"")}</div></div>
+ <div class="g2"><div>${R.be!=null&&R.be>=0.1&&R.hasPrice?"<h3>Biaya per ton baja di tiap dosis</h3>"+doseBars():""}</div><div>${trial?"<h3>Trial 1 bak</h3>"+trial:""}${hasRec?"<h3>Dosis rekomendasi</h3>"+recHTML(true):""}</div></div>
+ ${O.catatan?`<h3>Catatan</h3><div>${esc(O.catatan)}</div>`:`<h3>Langkah berikutnya</h3><div>Hubungi kami untuk merancang trial sesuai kondisi bak Anda: ${esc(CONFIG.email)} · ${esc(CONFIG.phone)}.</div>`}
+ <div class="fine">Harga belum termasuk PPN dan ongkos kirim, kecuali baris "dengan PPN" (efektif 11%). Inhibitor mengurangi serangan asam ke logam dasar; Fe dari karat dan scale tetap larut. Versi kalkulator ${CONFIG.version.replace("v","")}. PT Zeus Kimiatama Indonesia, Kawasan Industri Jababeka, Jl. Jababeka IV Blok V Kav. 74-75, Cikarang · ${esc(CONFIG.phone)} · ${esc(CONFIG.email)}</div></div>`;
+ const rw=$("rWarn");
+ if(R.W.any){rw.hidden=false;rw.innerHTML=`Ada angka yang perlu dicek: <b>${esc(R.W.list.join(", "))}</b>. <button type="button" class="pbtn" id="rFix" style="min-height:44px;margin-left:6px">Perbaiki</button>`;$("doPrint").textContent="Tetap simpan PDF";$("rFix").onclick=()=>{closeRep();goto(R.W.first||"feL")}}
+ else{rw.hidden=true;$("doPrint").textContent="Simpan sebagai PDF"}
+ lastF=document.activeElement&&document.activeElement.closest("#sheetbg")?$("openSheet"):document.activeElement;
+ if(!bg.hidden)bg.hidden=true;
+ $("rep").style.zoom=Math.min(1,(innerWidth-32)/794);
+ const wv=/; wv\)|FBAN|FBAV|Instagram|Line\/|WhatsApp/i.test(navigator.userAgent);
+ $("pHint").textContent=!wv&&innerWidth>=900?"":wv?"Tombol simpan tidak jalan di aplikasi chat. Buka link ini di Chrome atau Safari, lalu simpan sebagai PDF.":"Di HP: pilih printer \"Simpan sebagai PDF\".";
+ $("repwrap").hidden=false;setInert(true,$("repwrap"));document.body.style.overflow="hidden";(R.W.any?$("rFix"):$("doPrint")).focus()}
+let lastF=null;
+function setInert(on,keep){[...document.body.children].forEach(el=>{if(el.tagName!=="SCRIPT")el.inert=on&&el!==keep})}
+function closeRep(){$("repwrap").hidden=true;setInert(false);document.body.style.overflow="";lastF&&lastF.focus&&lastF.focus()}
+$("closeRep").onclick=closeRep;
+$("doPrint").onclick=()=>{try{window.print()}catch(e){$("pHint").textContent="Simpan PDF tidak tersedia di sini. Buka link ini di Chrome atau Safari."}};
+
+/* interaksi */
+function goto(k){if(!bg.hidden)closeSheet();const i=$("i_"+k);if(!i)return;let d=i.closest("details");while(d){d.open=true;d=d.parentElement.closest("details")}i.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"});
+ setTimeout(()=>{i.focus({preventScroll:true});const b=i.closest(".box");b.classList.add("flash");setTimeout(()=>b.classList.remove("flash"),2000)},reduce?0:350)}
+function clearVals(){VALS.forEach(k=>{if(k!=="price")S[k]=null});Object.keys(RAW).forEach(x=>delete RAW[x]);Object.keys(ERR).forEach(x=>ERR[x]="")}
+function applySc(k){S.sc=k;clearVals();
+ if(k==="blank"){Object.assign(S,{acidM:NaN,steel:NaN,dose:0.25,conc:S.acid==="HCl"?15:12});RAW.acidM="";RAW.steel="";$("scnote").textContent="Isi data pabrik Anda."}
+ else{Object.assign(S,SC[k]);$("scnote").textContent=k==="HCl"?"Angka contoh pabrik galvanis HCl, bukan data Anda.":"Angka contoh pabrik kawat H₂SO₄, bukan data Anda."}
+ syncChips();renderFields();calc();if(k==="blank")$("i_acidM").focus()}
+function syncChips(){const set=(sel,fn)=>document.querySelectorAll(sel).forEach(b=>{const on=fn(b);b.setAttribute("aria-checked",on);b.tabIndex=on?0:-1});
+ set("[data-sc]",b=>b.dataset.sc===S.sc);set("[data-acid]",b=>b.dataset.acid===S.acid);set("[data-own]",b=>(b.dataset.own==="1")===S.own);set("[data-mode]",b=>b.dataset.mode===S.mode);
+ if(!["HCl","H2SO4","blank"].includes(S.sc))document.querySelectorAll("[data-sc]").forEach((b,i)=>b.tabIndex=i===0?0:-1)}
+const markCustom=()=>{if(["HCl","H2SO4"].includes(S.sc)){S.sc="custom";syncChips();$("scnote").textContent="Data contoh sudah diubah."}};
+function step(k,dir){const f=F[k];if(f.noStep||!f.step)return;let v=ok(S[k])?S[k]:(f.opt?0:f.min);v=Math.round((v+f.step*dir)*1000)/1000;v=Math.max(f.min,Math.min(f.max,v));S[k]=v;ERR[k]="";delete RAW[k];$("i_"+k).value=fmtS(v,dec(k));showErr(k);markCustom();calc()}
+document.addEventListener("click",e=>{
+ const ib=e.target.closest("[data-info]");if(ib){const h=$(ib.dataset.info);if(h){h.hidden=!h.hidden;ib.setAttribute("aria-expanded",!h.hidden);if(h.hidden)OPENI.delete(ib.dataset.info);else OPENI.add(ib.dataset.info)}return}
+ const g=e.target.closest("[data-goto]");if(g){goto(g.dataset.goto);return}
+ const b=e.target.closest("[data-k]");if(b){step(b.dataset.k,+b.dataset.s);return}
+ const sc=e.target.closest("[data-sc]");if(sc){applySc(sc.dataset.sc);return}
+ const ac=e.target.closest("[data-acid]");if(ac){const was=S.acid;S.acid=ac.dataset.acid;if(was===S.acid)return;
+  if(["HCl","H2SO4"].includes(S.sc)&&!S.offer){applySc(S.acid);return}
+  const def={HCl:15,H2SO4:12};if(S.conc===def[was])S.conc=def[S.acid];delete RAW.conc;syncChips();renderFields();calc();return}
+ const un=e.target.closest("[data-unit]");if(un){const A=ACID[S.acid];if(un.dataset.unit!==S.unit&&ok(S.acidM)){S.acidM=un.dataset.unit==="m3"?S.acidM/A.rho:S.acidM*A.rho;S.acidM=Math.round(S.acidM*100)/100}S.unit=un.dataset.unit;delete RAW.acidM;renderFields();calc();return}
+ const ow=e.target.closest("[data-own]");if(ow){S.own=ow.dataset.own==="1";markCustom();syncChips();renderFields();calc();return}
+ const md=e.target.closest("[data-mode]");if(md){S.mode=md.dataset.mode;markCustom();syncChips();renderFields();calc();return}
+ const cp=e.target.closest("[data-copy]");if(cp){copyTxt($(cp.dataset.copy).textContent,cp,"Tersalin");return}});
+document.addEventListener("keydown",e=>{
+ if(e.target.matches&&e.target.matches(".box input")&&(e.key==="ArrowUp"||e.key==="ArrowDown")){e.preventDefault();step(e.target.id.slice(2),e.key==="ArrowUp"?1:-1);return}
+ const r=e.target.closest&&e.target.closest("[role=radio]");if(!r||!["ArrowRight","ArrowLeft","ArrowDown","ArrowUp"].includes(e.key))return;
+ const all=[...r.parentElement.querySelectorAll("[role=radio]")],i=all.indexOf(r),n=all[(i+(e.key==="ArrowRight"||e.key==="ArrowDown"?1:all.length-1))%all.length];e.preventDefault();n.click();const key=Object.keys(n.dataset)[0];const again=document.querySelector(`[role=radio][data-${key}="${n.dataset[key]}"]`);(again||n).focus()});
+document.addEventListener("input",e=>{const id=e.target.id||"";if(id.startsWith("i_")){readField(id.slice(2),false);markCustom();calc()}});
+document.addEventListener("focusout",e=>{const id=e.target.id||"";if(id.startsWith("i_")&&!rendering){const k=id.slice(2);if(e.target.isConnected&&$("i_"+k)===e.target){const pe=ERR[k]||"",pv=S[k];readField(k,true);if(!ERR[k]&&ok(S[k]))e.target.value=fmtS(S[k],dec(k));if((ERR[k]||"")!==pe||!Object.is(S[k],pv))calc()}}});
+$("cmpSw").onclick=()=>{S.cmp=!S.cmp;$("cmpSw").setAttribute("aria-checked",S.cmp);calc()};
+const mbar=$("mbar");
+if(window.visualViewport){const vv=visualViewport,posb=()=>{const off=Math.max(0,innerHeight-vv.height-vv.offsetTop);mbar.style.transform=off>40?`translateY(${-off}px)`:""};vv.addEventListener("resize",posb);vv.addEventListener("scroll",posb)}
+const bg=$("sheetbg");let lastS=null;
+$("openSheet").onclick=()=>{lastS=$("openSheet");bg.hidden=false;setInert(true,bg);document.body.style.overflow="hidden";$("closeSheet").focus()};
+function closeSheet(){bg.hidden=true;setInert(false);document.body.style.overflow="";lastS&&lastS.focus()}
+$("closeSheet").onclick=closeSheet;
+bg.addEventListener("click",e=>{if(e.target===bg)closeSheet()});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("repwrap").hidden)closeRep();else if(!bg.hidden)closeSheet()});
+$("pContact").href=CONFIG.wa?"https://wa.me/"+CONFIG.wa+"?text="+encodeURIComponent("Halo, saya ingin minta PDS, literatur teknis, atau sampel POWERCOR 6020."):"mailto:"+CONFIG.email+"?subject="+encodeURIComponent("Permintaan PDS, literatur teknis, atau sampel POWERCOR 6020");
+
+/* dosis rekomendasi + animasi */
+function recHTML(pdf){const rows=["HCl","H2SO4"].filter(k=>CONFIG.rec[k]).map(k=>{const rc=CONFIG.rec[k];return [ACID[k].label,`${fmtS(rc[0])} sampai ${fmtS(rc[1])}% di bak`]});
+ const note="Kadar di larutan bak; saat menambah asam, inhibitor ikut ditambahkan sebanding. Dosis optimal di bak Anda dipastikan lewat trial.";
+ return pdf?`<table class="n">${rows.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td></tr>`).join("")}</table><div style="color:#475467;margin-top:6px">${esc(note)}</div>`
+  :`<div class="kv">${rows.map(x=>`<span>${esc(x[0])}</span><b>${esc(x[1])}</b>`).join("")}</div><p class="foot" style="margin:10px 0 0">${esc(note)}</p>`}
+if(Object.values(CONFIG.rec).some(Boolean)){$("recCard").hidden=false;$("recCard2").hidden=false;document.querySelectorAll("[data-rec]").forEach(el=>el.innerHTML=recHTML(false))}
+let io=null;
+function watch(){const ups=[...document.querySelectorAll("main:not([hidden]) .up, header.up")].filter(u=>!u.classList.contains("in"));
+ if(reduce||!("IntersectionObserver" in window)){ups.forEach(u=>u.classList.add("in"));return}
+ if(!io)io=new IntersectionObserver(es=>{let n=0;es.forEach(en=>{if(en.isIntersecting){en.target.style.animationDelay=(n++*70)+"ms";en.target.classList.add("in");io.unobserve(en.target)}})},{threshold:.05});
+ ups.forEach(u=>io.observe(u));setTimeout(()=>ups.forEach(u=>u.classList.add("in")),2500)}
+
+/* routing + penawaran */
+function route(){if(!$("repwrap").hidden)closeRep();if(!bg.hidden)closeSheet();const h=location.hash.slice(1);const q=new URLSearchParams(location.search).get("k");
+ const code=h.startsWith("o-")?h.slice(2):(q||null);const tab=h==="produk"?"produk":(h==="buat"&&CONFIG.builder)?"buat":"hitung";
+ ["hitung","produk","buat"].forEach(t=>$("v-"+t).hidden=t!==tab);
+ document.querySelectorAll("[data-tab]").forEach(a=>a.setAttribute("aria-current",a.dataset.tab===tab?"page":"false"));
+ mbar.hidden=tab!=="hitung";
+ if(tab==="produk")$("h1").textContent="Inhibitor korosi untuk pickling baja";else if(tab==="buat")$("h1").textContent="Buat link penawaran";else calc();
+ $("lead").textContent=tab==="produk"?"Data produk dan aplikasi POWERCOR 6020.":tab==="buat"?"Untuk pengirim penawaran resmi Zekindo.":"Isi data asam dan produksi. Hasil berubah langsung setiap angka diganti.";
+ if(code&&/^[a-z0-9-]{4,40}$/i.test(code)&&(!S.offer||S.offer.code!==code))loadOffer(code);
+ watch()}
+const num=v=>typeof v==="number"&&isFinite(v)&&v>0?v:null;
+function applyOffer(){const o=S.offer.raw;clearVals();
+ if(o.asam==="HCl"||o.asam==="H2SO4")S.acid=o.asam;
+ S.own=o.milik==="sendiri";S.mode=o.mode==="tambah"?"tambah":"buang";
+ const d=SC[S.acid];Object.assign(S,{acidM:d.acidM,steel:d.steel,dose:d.dose,conc:d.conc});
+ ["asamBulan:acidM","baja:steel","dosis:dose","konsentrasi:conc","volumeBak:vol","besiBuang:feL","biayaGanti:dumpCost","bakPerBulan:dumps","hargaAsam:acidP","hargaKapur:limeP","nilaiBaja:steelVal"].forEach(p=>{const [a,b]=p.split(":");if(num(o[a]))S[b]=o[a]});
+ S.unit="t";S.sc="offer";syncChips();renderFields();calc()}
+function offerBlank(){clearVals();Object.assign(S,{acidM:NaN,steel:NaN});RAW.acidM="";RAW.steel="";S.sc="offer";renderFields();calc();$("i_acidM").focus()}
+async function loadOffer(code){const box=$("offer");try{const res=await fetch(CONFIG.offersPath+encodeURIComponent(code)+".json",{cache:"no-store"});if(!res.ok)throw 0;const o=await res.json();
+  const off={code,raw:o,untuk:String(o.untuk||"").slice(0,120),ref:String(o.ref||"").slice(0,60),harga:num(o.harga),berlaku:String(o.berlaku||""),catatan:String(o.catatan||"").slice(0,600),basis:String(o.basis||"").slice(0,160),syarat:String(o.syarat||"").slice(0,200)};
+  const exp=off.berlaku&&new Date(off.berlaku+"T23:59:59")<new Date();if(exp){off.harga=null;off.basis=""}
+  S.offer=off;
+  box.className="offer"+(exp?" bad":"");box.hidden=false;
+  box.innerHTML=`Disiapkan untuk <b>${esc(off.untuk)}</b>`+(exp?`<br>Penawaran ${esc(off.ref)} sudah lewat masa berlaku. Hubungi kami untuk harga terbaru.`:(off.harga?`<br>Harga sesuai penawaran ${esc(off.ref)}${off.berlaku?", berlaku sampai "+esc(dID(off.berlaku)):""}`:""));
+  $("scCard").hidden=true;$("ofCard").hidden=false;$("ofCard").classList.add("in");$("ofnote").textContent=`Data dari penawaran ${off.ref||""}, bisa diubah.`;
+  applyOffer()}catch(e){box.className="offer bad";box.hidden=false;box.textContent="Kode penawaran tidak ditemukan. Kalkulator tetap bisa dipakai tanpa harga."}}
+$("ofReset").onclick=()=>{if(S.offer)applyOffer()};
+$("ofBlank").onclick=()=>{if(S.offer)offerBlank()};
+window.addEventListener("hashchange",route);
+
+/* generator */
+$("b_go").onclick=()=>{const v=id=>$(id).value.trim(),err=$("b_err"),wn=$("b_wn");const harga=parseNum(v("b_harga"),"int");
+ if(!v("b_untuk")||!harga||!v("b_berlaku")){err.hidden=false;err.textContent="Isi nama perusahaan, harga, dan tanggal berlaku.";return}err.hidden=true;
+ const code=Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>(b%36).toString(36)).join("")+"-"+Date.now().toString(36).slice(-3);
+ const o={untuk:v("b_untuk"),ref:v("b_ref"),harga,berlaku:v("b_berlaku"),catatan:v("b_cat"),basis:v("b_basis"),syarat:v("b_syarat"),asam:v("b_asam"),milik:v("b_milik"),mode:v("b_mode")};
+ Object.keys(o).forEach(k=>{if(o[k]==="")delete o[k]});
+ [["b_ab","asamBulan","dec"],["b_baja","baja","int"],["b_dosis","dosis","dec"],["b_konst","konsentrasi","dec"],["b_vol","volumeBak","dec"],["b_fe","besiBuang","dec"],["b_ganti","biayaGanti","int"],["b_bpb","bakPerBulan","dec"],["b_ha","hargaAsam","int"],["b_hk","hargaKapur","int"],["b_nb","nilaiBaja","int"]].forEach(([id,k,kind])=>{const x=parseNum(v(id),kind);if(x)o[k]=x});
+ const w=[];const G=CONFIG.range;
+ if(o.mode==="tambah"&&!o.hargaAsam&&!o.hargaKapur&&!(o.milik==="sendiri"&&o.nilaiBaja))w.push("Mode top up tanpa harga asam atau kapur: break even tidak akan muncul di link.");
+ if(o.mode==="buang"&&!(o.volumeBak&&o.besiBuang&&o.biayaGanti))w.push("Mode penggantian asam tanpa volume, kadar Fe, dan biaya per penggantian lengkap: customer harus mengisi sendiri untuk melihat break even.");
+ if(o.besiBuang){const r=G.feL[o.asam];if(o.besiBuang<r[0]||o.besiBuang>r[1])w.push(`Kadar Fe ${o.besiBuang} g/L di luar rentang biasa ${r[0]} sampai ${r[1]} g/L.`)}
+ wn.hidden=!w.length;wn.textContent=w.join(" ");
+ $("b_fn").textContent=code+".json";$("b_json").textContent=JSON.stringify(o,null,1);$("b_link").textContent=location.href.split("#")[0].split("?")[0]+"#o-"+code;$("b_out").hidden=false};
+
+$("foot").textContent=`PT Zeus Kimiatama Indonesia · Kawasan Industri Jababeka, Cikarang · ${CONFIG.phone} · ${CONFIG.email}`;
+syncChips();renderFields();calc();route();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# File penawaran asli berisi harga per customer: jangan di-commit
+offers/*.json
+!offers/demo2026.json

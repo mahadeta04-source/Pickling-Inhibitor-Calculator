@@ -1,0 +1,17 @@
+{
+ "untuk": "PT Contoh Galvanis",
+ "ref": "Q-CONTOH-001",
+ "harga": 50000,
+ "berlaku": "2026-12-31",
+ "catatan": "Contoh catatan: trial di satu bak, ukur berat kupon dan kadar Fe sebelum dan sesudah.",
+ "asam": "HCl",
+ "milik": "pelanggan",
+ "mode": "buang",
+ "asamBulan": 20,
+ "baja": 500,
+ "dosis": 0.25,
+ "konsentrasi": 15,
+ "volumeBak": 15,
+ "besiBuang": 150,
+ "biayaGanti": 40000000
+}
